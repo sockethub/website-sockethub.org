@@ -2,7 +2,8 @@
 
 <section class="hero">
   <div class="container hero-content">
-    <img src="/res/img/sockethub-logo.svg" alt="Sockethub" class="hero-logo" width="352" height="112">
+    <img src="/res/img/sockethub-logo.svg"      alt="Sockethub" class="hero-logo theme-only-light" width="352" height="112">
+    <img src="/res/img/sockethub-logo.dark.svg" alt="Sockethub" class="hero-logo theme-only-dark"  width="352" height="112">
     <p class="hero-eyebrow">Protocol gateway for the web</p>
     <h1 class="hero-title">
       Chat, email, feeds, calendars, contacts, and link previews through one API.
@@ -13,13 +14,8 @@
     </p>
 
     <div class="hero-actions">
-      <a class="button is-primary is-large" href="https://github.com/sockethub/sockethub" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
-        </svg>
-        View on GitHub
-      </a>
-      <a class="button is-light is-large" href="/about">How it works</a>
+      <a class="button is-primary is-large" href="/get-started/">Get started</a>
+      <a class="button is-light is-large" href="/how-it-works/">How it works</a>
     </div>
 
     <div class="hero-install" aria-label="Install Sockethub">
@@ -45,7 +41,7 @@
       <h2 id="fanout-title" class="section-header__title">One message, every protocol</h2>
     </header>
 
-    <svg class="fanout__diagram" viewBox="0 0 840 448" role="img"
+    <svg class="fanout__diagram" viewBox="0 -24 840 472" role="img"
          aria-label="A browser application sends an ActivityStreams 2.0 message to Sockethub, which routes it to IRC, XMPP, email, RSS/Atom feeds, Metadata, CalDAV, CardDAV, Messenger, Instagram, or WhatsApp; the platform fills in a response and Sockethub carries it back to the browser.">
       <!-- Inline gradient matching the sockethub logo: sun → signal → ember. -->
       <defs>
@@ -223,7 +219,7 @@
     </header>
 
     <div class="platforms__grid">
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#irc">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <circle cx="20" cy="18" r="14" stroke="currentColor" stroke-width="2"/>
@@ -232,9 +228,9 @@
         </div>
         <h3 class="platform-card__name">IRC</h3>
         <p class="platform-card__desc">Chat and channels on the original open protocol.</p>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#xmpp">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <path d="M8 10 H32 V26 H24 L20 32 L16 26 H8 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -245,9 +241,9 @@
         </div>
         <h3 class="platform-card__name">XMPP</h3>
         <p class="platform-card__desc">Federated messaging, rooms, and presence.</p>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#email">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <rect x="7" y="11" width="26" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
@@ -257,9 +253,9 @@
         <h3 class="platform-card__name">Email</h3>
         <p class="platform-card__desc">Receive over IMAP, send over SMTP. Your mail server stays the store.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#feeds">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <path d="M8 14 a18 18 0 0 1 18 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -269,9 +265,9 @@
         </div>
         <h3 class="platform-card__name">RSS / Atom</h3>
         <p class="platform-card__desc">Poll, parse, and stream updates from feeds.</p>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#metadata">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <path d="M10 22 l12 -12 h10 v10 l-12 12 z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -281,9 +277,9 @@
         <h3 class="platform-card__name">Metadata</h3>
         <p class="platform-card__desc">Link previews and structured-data extraction.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#caldav">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <rect x="8" y="10" width="24" height="22" rx="3" stroke="currentColor" stroke-width="2"/>
@@ -295,9 +291,9 @@
         <h3 class="platform-card__name">CalDAV</h3>
         <p class="platform-card__desc">Calendars, events, and tasks on any CalDAV server.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#carddav">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <rect x="9" y="8" width="22" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
@@ -309,9 +305,9 @@
         <h3 class="platform-card__name">CardDAV</h3>
         <p class="platform-card__desc">Contacts and address books on any CardDAV server.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#messenger">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <path d="M20 7 C12 7 6 12.5 6 19.5 C6 23.5 8 27 11 29.2 L11 34 L16 31.2 C17.3 31.6 18.6 31.8 20 31.8 C28 31.8 34 26.3 34 19.5 C34 12.5 28 7 20 7 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -321,9 +317,9 @@
         <h3 class="platform-card__name">Messenger</h3>
         <p class="platform-card__desc">Send text replies as a Facebook Page through Meta's Messenger API.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#instagram">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <rect x="8" y="8" width="24" height="24" rx="7" stroke="currentColor" stroke-width="2"/>
@@ -334,9 +330,9 @@
         <h3 class="platform-card__name">Instagram</h3>
         <p class="platform-card__desc">Send text replies from an Instagram professional account.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
 
-      <article class="platform-card">
+      <a class="platform-card" href="/platforms/#whatsapp">
         <div class="platform-card__icon" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <path d="M20 6 C12.3 6 6 12.1 6 19.6 c0 2.8.9 5.4 2.5 7.5 L7 34 l7.2-1.9 c1.8.9 3.8 1.3 5.8 1.3 7.7 0 14-6.1 14-13.8S27.7 6 20 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -346,7 +342,7 @@
         <h3 class="platform-card__name">WhatsApp</h3>
         <p class="platform-card__desc">Send text messages from a WhatsApp Business number.</p>
         <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
     </div>
   </div>
 </section>
@@ -409,7 +405,7 @@
         vocabulary, and the specific platform — swap the platform URL and the
         same call reaches a different network.
       </p>
-      <a href="/about" class="button is-light">Read the full model</a>
+      <a href="/how-it-works/#envelope" class="button is-light">Read the full model</a>
     </div>
 <pre class="code-peek__block"><code>{
   <span class="tok-key">"@context"</span>: [
