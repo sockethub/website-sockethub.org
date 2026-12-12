@@ -138,7 +138,8 @@ bun run dev</code></pre>
           <p>
             Every emit returns an ack. We wrap that as a promise so each
             step either resolves on success or throws — no silent failures,
-            no guessing at state.
+            no guessing at state. Incoming channel messages arrive on the
+            <code>message</code> listener in the same ActivityStreams 2.0 shape.
           </p>
         </div>
 <pre class="client-example__block"><code><span class="tok-comment">// npm: @sockethub/client + socket.io-client (or the bundle at /sockethub-client.js)</span>
@@ -150,8 +151,15 @@ bun run dev</code></pre>
 <span class="tok-comment">// wait for the schema registry to load</span>
 <span class="tok-key">await</span> sc.ready();
 
+<span class="tok-comment">// listen for incoming events (messages, joins, leaves, etc.)</span>
+sc.socket.on(<span class="tok-str">'message'</span>, (msg) =&gt; {
+  console.log(<span class="tok-str">'received:'</span>, msg);
+});
+
 <span class="tok-key">const</span> ircContext = sc.contextFor(<span class="tok-str">'irc'</span>);
-<span class="tok-key">const</span> actor = { id: <span class="tok-str">'alice@irc.libera.chat'</span>, type: <span class="tok-str">'person'</span>, name: <span class="tok-str">'alice'</span> };
+<span class="tok-key">const</span> nick  = <span class="tok-str">'&lt;your-nick&gt;'</span>;       <span class="tok-comment">// supplied by the user</span>
+<span class="tok-key">const</span> token = <span class="tok-str">'&lt;your-sasl-token&gt;'</span>; <span class="tok-comment">// supplied by the user</span>
+<span class="tok-key">const</span> actor = { id: <span class="tok-str">`${nick}@irc.libera.chat`</span>, type: <span class="tok-str">'person'</span>, name: nick };
 <span class="tok-key">const</span> room  = { id: <span class="tok-str">'#sockethub@irc.libera.chat'</span>, type: <span class="tok-str">'room'</span>, name: <span class="tok-str">'#sockethub'</span> };
 
 <span class="tok-comment">// turn emit+ack into an awaitable step</span>
@@ -170,11 +178,11 @@ bun run dev</code></pre>
     actor,
     object: {
       type:   <span class="tok-str">'credentials'</span>,
-      nick:   <span class="tok-str">'alice'</span>,
+      nick,
       server: <span class="tok-str">'irc.libera.chat'</span>,
       port:   6697,
       secure: <span class="tok-key">true</span>,
-      token:  process.env.IRC_TOKEN,
+      token,
     },
   });
   console.log(<span class="tok-str">'creds stored'</span>);
