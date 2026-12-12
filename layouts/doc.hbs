@@ -1,0 +1,39 @@
+{{>header}}
+
+<article class="doc-page">
+  <header class="page-intro">
+    <div class="container">
+      {{#if breadcrumb_href}}
+        <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+          <a href="{{breadcrumb_href}}">{{breadcrumb_label}}</a>
+          <span aria-hidden="true">/</span>
+          <span>{{title}}</span>
+        </nav>
+      {{else}}
+        {{#if eyebrow}}<p class="page-intro__eyebrow">{{eyebrow}}</p>{{/if}}
+      {{/if}}
+      <h1 class="page-intro__title">{{title}}</h1>
+      {{#if lede}}<p class="page-intro__lede">{{lede}}</p>{{/if}}
+    </div>
+  </header>
+
+  <section class="doc-body">
+    <div class="container">
+      <div class="{{#unless wide}}prose{{/unless}}">
+        {{{contents}}}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-outro">
+    <div class="container">
+      <p class="page-outro__text">
+        {{#if outro_text}}{{outro_text}}{{else}}Ready to try Sockethub?{{/if}}
+        <a class="button is-light" href="{{#if outro_secondary_href}}{{outro_secondary_href}}{{else}}/platforms/{{/if}}">{{#if outro_secondary_label}}{{outro_secondary_label}}{{else}}Supported platforms{{/if}}</a>
+        <a class="button is-primary" href="/get-started/">Get started</a>
+      </p>
+    </div>
+  </section>
+</article>
+
+{{>footer}}

@@ -59,7 +59,7 @@ No test suite is currently configured. The package.json test script exits with a
 ├── layouts/               # Handlebars templates
 │   ├── layout.hbs         # Base layout (includes header/footer partials)
 │   ├── index.hbs          # Homepage layout
-│   ├── about.hbs          # About page layout
+│   ├── doc.hbs            # Shared doc layout (about, faq, use cases)
 │   └── news.hbs           # News listing layout
 ├── partials/              # Handlebars partials
 │   ├── header.hbs         # Site header with navigation
@@ -144,7 +144,7 @@ The `date` field is used for sorting, and `collection: news` includes the post i
 ### Page Layout Selection
 Pages specify their layout in frontmatter:
 - `layout: index.hbs` - Homepage
-- `layout: about.hbs` - About page
+- `layout: doc.hbs` - Documentation pages (about, faq, use cases)
 - `layout: news.hbs` - News listing
 
 If no layout is specified, content is processed but may not be wrapped in a template.

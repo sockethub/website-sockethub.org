@@ -7,6 +7,15 @@
         <a href="https://silverbucket.net" target="_blank" rel="noopener">Nick Jennings</a>.
       </p>
       <p>Released under the <a href="https://github.com/sockethub/sockethub/blob/master/LICENSE">GNU Lesser General Public License 3.0</a>.</p>
+      <p class="site-footer__links">
+        <a href="/get-started/">Get started</a>
+        <span aria-hidden="true">·</span>
+        <a href="/platforms/">Platforms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/faq/">FAQ</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about/">About</a>
+      </p>
     </div>
 
     <div class="site-footer__sponsor">
@@ -116,6 +125,27 @@
     });
 
     paint(storedChoice());
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.querySelector(".site-header__toggle");
+    var nav = document.getElementById("primary-nav");
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("is-open", open);
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.documentElement.classList.add("nav-ready");
   })();
 </script>
 </body>
