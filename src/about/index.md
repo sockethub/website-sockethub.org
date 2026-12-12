@@ -38,7 +38,7 @@ shape, Sockethub translates it, and you receive the same shape back.
 - Generate link previews and metadata
 - Manage calendar events and tasks (CalDAV)
 - Search and manage contacts (CardDAV)
-- Send messages as a Facebook Page or Instagram professional account (Messenger, Instagram)
+- Send messages as a Facebook Page, Instagram professional account, or WhatsApp Business number (Messenger, Instagram, WhatsApp)
 - Add new protocols as custom platforms
 
 ## Architecture
@@ -64,6 +64,7 @@ Currently implemented platforms include:
 - **CardDAV** – Address-book and contact synchronization
 - **Messenger** – Outgoing Facebook Page text messages
 - **Instagram** – Outgoing Instagram professional-account text messages
+- **WhatsApp** – Outgoing WhatsApp Business text messages
 
 ## Origins
 

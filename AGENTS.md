@@ -60,9 +60,7 @@ No test suite is currently configured. The package.json test script exits with a
 │   ├── layout.hbs         # Base layout (includes header/footer partials)
 │   ├── index.hbs          # Homepage layout
 │   ├── about.hbs          # About page layout
-│   ├── news.hbs           # News listing layout
-│   ├── client.hbs         # Client docs layout
-│   └── server.hbs         # Server docs layout
+│   └── news.hbs           # News listing layout
 ├── partials/              # Handlebars partials
 │   ├── header.hbs         # Site header with navigation
 │   ├── footer.hbs         # Site footer
@@ -148,8 +146,6 @@ Pages specify their layout in frontmatter:
 - `layout: index.hbs` - Homepage
 - `layout: about.hbs` - About page
 - `layout: news.hbs` - News listing
-- `layout: client.hbs` - Client documentation
-- `layout: server.hbs` - Server documentation
 
 If no layout is specified, content is processed but may not be wrapped in a template.
 

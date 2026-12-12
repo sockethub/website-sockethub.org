@@ -32,8 +32,8 @@
         </p>
       </div>
       <figure class="step__figure">
-        <svg viewBox="0 0 360 420" class="diagram diagram--wall" role="img"
-             aria-label="A browser tab sends sockets that hit a sandbox wall, with IRC, XMPP, mail, feed, metadata, CalDAV, CardDAV, Messenger, and Instagram servers unreachable on the far side.">
+        <svg viewBox="0 0 360 460" class="diagram diagram--wall" role="img"
+             aria-label="A browser tab sends sockets that hit a sandbox wall, with IRC, XMPP, mail, feed, metadata, CalDAV, CardDAV, Messenger, Instagram, and WhatsApp servers unreachable on the far side.">
           <defs>
             <linearGradient id="wallGradient" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%"   stop-color="#ff9c1f" stop-opacity="0.35"/>
@@ -41,7 +41,7 @@
             </linearGradient>
           </defs>
           <!-- Browser -->
-          <g class="diagram__browser" transform="translate(12,177)">
+          <g class="diagram__browser" transform="translate(12,197)">
             <rect width="110" height="76" rx="8" class="diagram__box"/>
             <rect x="10" y="10" width="90" height="8" rx="2" class="diagram__bar"/>
             <circle cx="16" cy="14" r="2" class="diagram__dot"/>
@@ -52,12 +52,12 @@
           </g>
           <!-- Packets bouncing off the wall -->
           <g class="diagram__packets">
-            <circle cx="160" cy="195" r="4" class="diagram__packet diagram__packet--1"/>
-            <circle cx="160" cy="215" r="4" class="diagram__packet diagram__packet--2"/>
-            <circle cx="160" cy="235" r="4" class="diagram__packet diagram__packet--3"/>
+            <circle cx="160" cy="215" r="4" class="diagram__packet diagram__packet--1"/>
+            <circle cx="160" cy="235" r="4" class="diagram__packet diagram__packet--2"/>
+            <circle cx="160" cy="255" r="4" class="diagram__packet diagram__packet--3"/>
           </g>
           <!-- The sandbox wall -->
-          <rect x="180" y="30" width="10" height="370" class="diagram__wall" fill="url(#wallGradient)"/>
+          <rect x="180" y="30" width="10" height="410" class="diagram__wall" fill="url(#wallGradient)"/>
           <text x="185" y="20" text-anchor="middle" class="diagram__wall-label">sandbox</text>
           <!-- Inaccessible servers -->
           <g class="diagram__servers" transform="translate(210,40)">
@@ -70,6 +70,7 @@
             <g class="diagram__server" transform="translate(0,240)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">CardDAV server</text></g>
             <g class="diagram__server" transform="translate(0,280)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">Messenger API</text></g>
             <g class="diagram__server" transform="translate(0,320)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">Instagram API</text></g>
+            <g class="diagram__server" transform="translate(0,360)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">WhatsApp API</text></g>
           </g>
         </svg>
       </figure>
@@ -194,8 +195,8 @@
         </p>
       </div>
       <figure class="step__figure">
-        <svg viewBox="0 0 520 598" class="diagram diagram--arch" role="img"
-             aria-label="Browser connects to the Sockethub gateway over Socket.IO; gateway pushes jobs onto a Redis / BullMQ queue, which dispatches to per-platform worker processes for IRC, XMPP, email, feeds, metadata, CalDAV, CardDAV, Messenger, and Instagram.">
+        <svg viewBox="0 0 520 660" class="diagram diagram--arch" role="img"
+             aria-label="Browser connects to the Sockethub gateway over Socket.IO; gateway pushes jobs onto a Redis / BullMQ queue, which dispatches to per-platform worker processes for IRC, XMPP, email, feeds, metadata, CalDAV, CardDAV, Messenger, Instagram, and WhatsApp.">
           <defs>
             <linearGradient id="archHub" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%"   stop-color="#ff9c1f"/>
@@ -205,21 +206,21 @@
           </defs>
 
           <!-- Browser -->
-          <g class="diagram__node" transform="translate(18,269)">
+          <g class="diagram__node" transform="translate(18,300)">
             <rect width="100" height="60" rx="8"/>
             <text x="50" y="28" text-anchor="middle" class="diagram__text">Browser</text>
             <text x="50" y="46" text-anchor="middle" class="diagram__text-sub">Socket.IO</text>
           </g>
 
           <!-- Gateway -->
-          <g class="diagram__node diagram__node--hub" transform="translate(148,259)">
+          <g class="diagram__node diagram__node--hub" transform="translate(148,290)">
             <rect width="120" height="80" rx="12" fill="url(#archHub)" stroke="none"/>
             <text x="60" y="38" text-anchor="middle" class="diagram__text-hub">Sockethub</text>
             <text x="60" y="56" text-anchor="middle" class="diagram__text-hub-sub">gateway</text>
           </g>
 
           <!-- Redis / BullMQ -->
-          <g class="diagram__node" transform="translate(298,269)">
+          <g class="diagram__node" transform="translate(298,300)">
             <rect width="100" height="60" rx="8"/>
             <text x="50" y="28" text-anchor="middle" class="diagram__text">Redis</text>
             <text x="50" y="46" text-anchor="middle" class="diagram__text-sub">BullMQ queue</text>
@@ -236,21 +237,23 @@
             <g class="diagram__worker" transform="translate(0,372)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">CardDAV</text></g>
             <g class="diagram__worker" transform="translate(0,434)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">Messenger</text></g>
             <g class="diagram__worker" transform="translate(0,496)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">Instagram</text></g>
+            <g class="diagram__worker" transform="translate(0,558)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">WhatsApp</text></g>
           </g>
 
           <!-- Wires -->
           <g class="diagram__wires">
-            <path d="M118,299 L148,299"/>
-            <path d="M268,299 L298,299"/>
-            <path d="M398,299 Q 414,299 428,51"/>
-            <path d="M398,299 Q 414,299 428,113"/>
-            <path d="M398,299 Q 414,299 428,175"/>
-            <path d="M398,299 Q 414,299 428,237"/>
-            <path d="M398,299 Q 414,299 428,299"/>
-            <path d="M398,299 Q 414,299 428,361"/>
-            <path d="M398,299 Q 414,299 428,423"/>
-            <path d="M398,299 Q 414,299 428,485"/>
-            <path d="M398,299 Q 414,299 428,547"/>
+            <path d="M118,330 L148,330"/>
+            <path d="M268,330 L298,330"/>
+            <path d="M398,330 Q 414,330 428,51"/>
+            <path d="M398,330 Q 414,330 428,113"/>
+            <path d="M398,330 Q 414,330 428,175"/>
+            <path d="M398,330 Q 414,330 428,237"/>
+            <path d="M398,330 Q 414,330 428,299"/>
+            <path d="M398,330 Q 414,330 428,361"/>
+            <path d="M398,330 Q 414,330 428,423"/>
+            <path d="M398,330 Q 414,330 428,485"/>
+            <path d="M398,330 Q 414,330 428,547"/>
+            <path d="M398,330 Q 414,330 428,609"/>
           </g>
         </svg>
       </figure>
@@ -285,7 +288,7 @@
             </span>
             <div>
               <strong>session A</strong>
-              <small>own key · own creds · own workers</small>
+              <small>own key · own creds · isolated session</small>
             </div>
           </li>
           <li class="lane">
@@ -297,7 +300,7 @@
             </span>
             <div>
               <strong>session B</strong>
-              <small>own key · own creds · own workers</small>
+              <small>own key · own creds · isolated session</small>
             </div>
           </li>
           <li class="lane">
@@ -309,7 +312,7 @@
             </span>
             <div>
               <strong>session C</strong>
-              <small>own key · own creds · own workers</small>
+              <small>own key · own creds · isolated session</small>
             </div>
           </li>
         </ul>
