@@ -19,20 +19,16 @@ message format:
 Sockethub uses the same JSON envelope for every platform. Your app sends one
 shape, Sockethub translates it, and you receive the same shape back.
 
-<picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="/res/img/activitystreams-send-receive.dark.svg"
-  />
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="/res/img/activitystreams-send-receive.svg"
-  />
-  <img
-    alt="ActivityStreams 2.0 send/receive examples — canonical AS2.0 @context array envelope"
-    src="/res/img/activitystreams-send-receive.svg"
-  />
-</picture>
+<img
+  class="theme-only-light"
+  alt="ActivityStreams 2.0 send/receive examples — canonical AS2.0 @context array envelope"
+  src="/res/img/activitystreams-send-receive.svg"
+/>
+<img
+  class="theme-only-dark"
+  alt="ActivityStreams 2.0 send/receive examples — canonical AS2.0 @context array envelope"
+  src="/res/img/activitystreams-send-receive.dark.svg"
+/>
 
 ## What You Can Do
 
