@@ -76,14 +76,14 @@ webhook hosting and OAuth token management in your app.
 Sockethub 5.0 is a major release: the old `context: "irc"` string field is
 replaced by the canonical three-element JSON-LD `@context` array, `@sockethub/client`
 uses `SockethubClient.connect(baseUrl)` with service discovery, and the runtime
-moves to Node.js 20.19+ / Bun with BullMQ. Review the [beta release notes](/news/release-500-beta/)
-and [Get started](/get-started/) guide before migrating.
+moves to Node.js 20.19+ / Bun with BullMQ. Review the [beta release notes](/news/release-500-beta/),
+[schemas &amp; error handling](/get-started/#schemas), and [Get started](/get-started/) guide before migrating.
 
 ## How do I self-host Sockethub?
 
 Run Sockethub with Redis using npm, Docker Compose, or a source checkout.
-The [get-started guide](/get-started/) covers the prerequisites, commands, and
-a client example.
+The [get-started guide](/get-started/) covers the prerequisites, commands,
+a client example, and [production deployment &amp; configuration](/get-started/#deployment).
 
 <script type="application/ld+json">
 {
