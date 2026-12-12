@@ -1,10 +1,15 @@
 ---
 title: Build a web-based RSS reader
 current_page: use-cases
+layout: doc.hbs
+breadcrumb_label: Use cases
+breadcrumb_href: /use-cases/
+lede: Fetch RSS and Atom feeds from a JavaScript app, bypass publisher CORS restrictions, and get parsed entries as JSON.
 og_description: Fetch RSS and Atom feeds from a JavaScript app, handle publishers without CORS support, and get parsed entries for your reader.
+outro_text: Explore more guides or dive into the protocol envelopes.
+outro_secondary_href: /use-cases/
+outro_secondary_label: All use cases
 ---
-
-# Build a web-based RSS reader
 
 You want a reader that brings posts from several blogs into one page.
 Fetching a feed with browser JavaScript can fail before you get to parsing XML:

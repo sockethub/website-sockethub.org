@@ -1,10 +1,15 @@
 ---
 title: Show link previews in your chat or bookmark app
 current_page: use-cases
+layout: doc.hbs
+breadcrumb_label: Use cases
+breadcrumb_href: /use-cases/
+lede: Turn pasted URLs into preview cards with a title, description, and image — and handle missing metadata gracefully.
 og_description: Turn pasted URLs into preview cards with a title, description, and image. Fetch page metadata with Sockethub and handle missing previews.
+outro_text: Explore more guides or dive into the protocol envelopes.
+outro_secondary_href: /use-cases/
+outro_secondary_label: All use cases
 ---
-
-# Show link previews in your chat or bookmark app
 
 Someone shares an article in your chat app. A bare URL doesn't tell the rest
 of the conversation much. A card with the article's title, description, and

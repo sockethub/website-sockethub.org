@@ -1,10 +1,15 @@
 ---
 title: Add IRC and XMPP chat to your web app
 current_page: use-cases
+layout: doc.hbs
+breadcrumb_label: Use cases
+breadcrumb_href: /use-cases/
+lede: Build a community chat page or custom messaging client that connects to existing IRC channels and XMPP contacts.
 og_description: Build a community chat page or custom messaging client that connects to existing IRC channels and XMPP contacts.
+outro_text: Explore more guides or dive into the protocol envelopes.
+outro_secondary_href: /use-cases/
+outro_secondary_label: All use cases
 ---
-
-# Add IRC and XMPP chat to your web app
 
 Your community already talks in an IRC channel. You want people to join that
 conversation from your website, using an interface you control. Or you're

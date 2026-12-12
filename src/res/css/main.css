@@ -372,8 +372,9 @@ li + li { margin-top: var(--space-2xs); }
 
 .site-header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm) var(--space-md);
   padding-block: var(--space-sm);
 }
 
@@ -391,16 +392,37 @@ li + li { margin-top: var(--space-2xs); }
 .site-header__brand img { width: 1.75rem; height: 1.75rem; }
 .site-header__brand-text { font-size: var(--step-1); }
 
+.site-header__toggle {
+  display: none;
+  margin-left: auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--fg);
+  cursor: pointer;
+}
+.site-header__toggle svg { width: 1.25rem; height: 1.25rem; }
+.site-header__toggle-icon--close { display: none; }
+.site-header__toggle[aria-expanded="true"] .site-header__toggle-icon--menu  { display: none; }
+.site-header__toggle[aria-expanded="true"] .site-header__toggle-icon--close { display: block; }
+
 .site-header__nav {
   margin-left: auto;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2xs);
 }
 
 .site-header__nav a {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-xs);
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-pill);
   font-weight: 500;
@@ -418,22 +440,30 @@ li + li { margin-top: var(--space-2xs); }
   background: color-mix(in oklab, var(--brand-500) 12%, transparent);
 }
 
-/* Narrow / tablet: the full nav won't sit on one row alongside the brand, so
-   drop the brand entirely and let the nav span the full row. A lone brand on
-   its own line wasted vertical space and looked unbalanced. */
+.site-header__github svg { width: 1.15rem; height: 1.15rem; }
+.site-header__github-label { display: none; }
+
+/* Mobile / tablet: keep the brand mark visible on the left and collapse nav
+   behind the menu toggle when JS is available (no-JS keeps nav visible). */
 @media (max-width: 52rem) {
   .site-header { position: static; }
-  .site-header__brand { display: none; }
+  .nav-ready .site-header__toggle { display: inline-flex; }
   .site-header__nav {
     margin-left: 0;
     width: 100%;
-    justify-content: center;
-    gap: var(--space-2xs) var(--space-xs);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2xs);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--border);
   }
-}
-
-@media (max-width: 30rem) {
-  .site-header__nav a { padding-inline: var(--space-sm); }
+  .nav-ready .site-header__nav { display: none; }
+  .nav-ready .site-header__nav.is-open { display: flex; }
+  .site-header__nav a {
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+  }
+  .site-header__github-label { display: inline; }
 }
 
 /* Footer */
@@ -461,6 +491,13 @@ li + li { margin-top: var(--space-2xs); }
 }
 
 .site-footer a { color: var(--fg); font-weight: 500; }
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 0;
+  color: var(--fg-subtle);
+}
 .site-footer__sponsor { text-align: center; }
 .site-footer__sponsor-label {
   display: block;
@@ -1613,6 +1650,25 @@ a.support-option:hover .support-option__icon {
    on top. */
 
 .doc-page { padding-block-end: var(--space-3xl); }
+
+.doc-body { padding-block: var(--space-2xl) var(--space-xl); }
+.doc-body .prose h2:first-child { margin-top: 0; }
+
+.doc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-sm);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--fg-subtle);
+}
+.doc-breadcrumb a {
+  color: var(--brand-700);
+  text-decoration: none;
+}
+.doc-breadcrumb a:hover { text-decoration: underline; }
 
 .page-intro {
   padding-block: var(--space-3xl) var(--space-2xl);

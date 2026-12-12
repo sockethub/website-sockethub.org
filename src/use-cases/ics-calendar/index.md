@@ -1,10 +1,15 @@
 ---
 title: Show upcoming events from an ICS calendar
 current_page: use-cases
+layout: doc.hbs
+breadcrumb_label: Use cases
+breadcrumb_href: /use-cases/
+lede: Read a published .ics or webcal:// subscription link with Sockethub and display its events on your own site or dashboard.
 og_description: Read an ICS or webcal calendar link with Sockethub and use its events in a community website or personal dashboard.
+outro_text: Explore more guides or dive into the protocol envelopes.
+outro_secondary_href: /use-cases/
+outro_secondary_label: All use cases
 ---
-
-# Show upcoming events from an ICS calendar
 
 Your community publishes its schedule as a calendar subscription link. You
 want those events on your website without entering each one twice. Or you want
