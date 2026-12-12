@@ -4,7 +4,8 @@
  *
  * Replaces the older `npx metalsmith` + metalsmith.json combo so we can
  * inject release-channel metadata (from release.json or the
- * SOCKETHUB_CHANNEL env var) before handing off to Metalsmith.
+ * SOCKETHUB_CHANNEL env var) and platform metadata (from platforms.json)
+ * before handing off to Metalsmith.
  */
 
 const path = require("path");
@@ -19,11 +20,12 @@ const feed = require("metalsmith-feed");
 const permalinks = require("@metalsmith/permalinks");
 const sitemap = require("metalsmith-sitemap");
 const layouts = require("@metalsmith/layouts");
+const hljs = require("highlight.js");
 
 const ROOT = __dirname;
 
 // ---------------------------------------------------------------------------
-// Release channel resolution
+// Release channel & platform catalog resolution
 // ---------------------------------------------------------------------------
 
 function resolveRelease() {
@@ -38,26 +40,57 @@ function resolveRelease() {
   return Object.assign({ channel }, details);
 }
 
+function loadPlatforms() {
+  const platforms = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "platforms.json"), "utf8")
+  );
+  if (!Array.isArray(platforms) || platforms.length === 0) {
+    throw new Error("platforms.json must contain a non-empty array of platforms");
+  }
+  return platforms;
+}
+
+function formatList(items) {
+  if (items.length <= 1) return items[0] || "";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
 // ---------------------------------------------------------------------------
 // Site metadata
 // ---------------------------------------------------------------------------
 
 const release = resolveRelease();
+const platforms = loadPlatforms();
+const platformsById = Object.fromEntries(platforms.map((p) => [p.id, p]));
+
+const platformSummary = formatList(platforms.map((p) => p.summaryPhrase || p.name));
+const platformKeywords = Array.from(
+  new Set(platforms.flatMap((p) => p.keywords || [p.id]))
+);
 
 const site = {
   title: "Sockethub",
   url: "https://sockethub.org",
   author: "Nick Jennings",
   title_brief: "Sockethub — a protocol gateway for the web",
-  description:
-    "Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, WhatsApp, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.",
-  keywords:
-    "protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, messenger, instagram, whatsapp, rss, atom, caldav, carddav, messaging, federated web, open source",
+  description: `Sockethub is a protocol gateway that lets browser apps talk to ${platformSummary} through one ActivityStreams 2.0 API.`,
+  keywords: [
+    "protocol gateway",
+    "activitystreams",
+    "activitystreams 2.0",
+    ...platformKeywords,
+    "messaging",
+    "federated web",
+    "open source",
+  ].join(", "),
   release,
+  platforms,
+  platformsById,
 };
 
 console.log(
-  `[build] release channel = ${release.channel} (v${release.version})`
+  `[build] release channel = ${release.channel} (v${release.version}), platforms = ${platforms.length}`
 );
 
 // ---------------------------------------------------------------------------
@@ -71,7 +104,19 @@ Metalsmith(ROOT)
   .clean(true)
   .use(discoverPartials({ directory: "partials" }))
   .use(discoverHelpers({ directory: "helpers" }))
-  .use(markdown())
+  .use(
+    markdown({
+      engineOptions: {
+        langPrefix: "hljs language-",
+        highlight(code, lang) {
+          if (lang && hljs.getLanguage(lang)) {
+            return hljs.highlight(code, { language: lang }).value;
+          }
+          return code;
+        },
+      },
+    })
+  )
   .use(
     collections({
       news: {
@@ -132,8 +177,8 @@ Metalsmith(ROOT)
   )
   .use((files) => {
     for (const filepath of Object.keys(files)) {
-      if (!filepath.endsWith('.html')) continue;
-      files[filepath].canonical = `${site.url}/${filepath.replace(/index\.html$/, '')}`;
+      if (!filepath.endsWith(".html")) continue;
+      files[filepath].canonical = `${site.url}/${filepath.replace(/index\.html$/, "")}`;
       if (files[filepath].redirect_to) files[filepath].private = true;
     }
   })
@@ -162,6 +207,41 @@ Metalsmith(ROOT)
       pattern: "**/*.html",
     })
   )
+  .use((files) => {
+    const platformsPage = files["platforms/index.html"];
+    if (!platformsPage) {
+      throw new Error("Expected rendered platforms/index.html");
+    }
+    const html = platformsPage.contents.toString("utf8");
+    const sectionRe = /<section class="protocol" id="([^"]*)">([\s\S]*?)<\/section>/g;
+    const sections = new Map();
+    for (const [, id, body] of html.matchAll(sectionRe)) {
+      if (!id || sections.has(id)) {
+        throw new Error(
+          `Invalid or duplicate platform section id "${id}" in platforms/index.html`
+        );
+      }
+      sections.set(id, body);
+    }
+    if (sections.size !== platforms.length) {
+      throw new Error(
+        `platforms/index.html rendered ${sections.size} sections, expected ${platforms.length}`
+      );
+    }
+    for (const p of platforms) {
+      const body = sections.get(p.id);
+      if (!body) {
+        throw new Error(
+          `platforms.json entry "${p.id}" has no matching section in platforms/index.html`
+        );
+      }
+      if (!body.includes(`href="https://www.npmjs.com/package/${p.npm}"`)) {
+        throw new Error(
+          `platforms.json entry "${p.id}" is missing its npm link (${p.npm}) inside section #${p.id}`
+        );
+      }
+    }
+  })
   .build((err) => {
     if (err) {
       console.error("[build] failed:", err);

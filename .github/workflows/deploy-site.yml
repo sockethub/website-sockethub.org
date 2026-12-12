@@ -17,6 +17,7 @@ on:
       - "partials/**"
       - "helpers/**"
       - "build.js"
+      - "platforms.json"
       - "release.json"
       - "package.json"
       - "package-lock.json"
