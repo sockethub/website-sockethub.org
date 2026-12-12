@@ -148,5 +148,82 @@
     document.documentElement.classList.add("nav-ready");
   })();
 </script>
+<script>
+  (function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var live = document.createElement("span");
+    live.className = "visually-hidden";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+
+    function announce(msg) {
+      live.textContent = "";
+      setTimeout(function () { live.textContent = msg; }, 20);
+    }
+
+    function makeButton(getText, label) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", label);
+      var timer;
+      btn.addEventListener("click", function () {
+        var text = getText();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          announce("Copied to clipboard");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        }).catch(function () {
+          clearTimeout(timer);
+          btn.classList.remove("is-copied");
+          btn.textContent = "Failed";
+          announce("Copy to clipboard failed");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+          }, 1800);
+        });
+      });
+      return btn;
+    }
+
+    var install = document.querySelector(".hero-install");
+    var installCmd = install && install.querySelector(".hero-install__cmd");
+    if (install && installCmd) {
+      install.appendChild(makeButton(function () { return installCmd.textContent.trim(); }, "Copy install command"));
+    }
+
+    var btc = document.querySelector(".support-option--btc");
+    var btcAddr = btc && btc.querySelector(".support-option__target");
+    if (btc && btcAddr) {
+      btc.appendChild(makeButton(function () { return btcAddr.textContent.trim(); }, "Copy Bitcoin address"));
+    }
+
+    document.querySelectorAll("main pre").forEach(function (pre) {
+      var code = pre.querySelector("code");
+      var getText = function () { return (code ? code.textContent : pre.textContent).trim(); };
+      var pane = pre.closest(".protocol-switcher__pane");
+      if (pane) {
+        var header = pane.querySelector(".protocol-switcher__pane-label");
+        if (header) {
+          header.appendChild(makeButton(getText, "Copy JSON snippet"));
+          return;
+        }
+      }
+      var frame = document.createElement("div");
+      frame.className = "code-frame";
+      pre.parentNode.insertBefore(frame, pre);
+      frame.appendChild(pre);
+      frame.appendChild(makeButton(getText, "Copy code snippet"));
+    });
+  })();
+</script>
 </body>
 </html>

@@ -1471,6 +1471,10 @@ img.theme-only-dark { display: none; }
 }
 
 .protocol-switcher__pane-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
   padding: var(--space-sm) var(--space-lg);
   font-size: var(--step--1);
   font-weight: 600;
@@ -1563,6 +1567,10 @@ a.support-option:hover .support-option__icon {
   background: color-mix(in oklab, var(--brand-500) 14%, var(--bg));
   color: var(--brand-700);
   border-color: color-mix(in oklab, var(--brand-500) 30%, var(--border));
+}
+
+.support-option--btc {
+  grid-template-columns: auto 1fr auto;
 }
 
 .support-option__icon {
@@ -2008,6 +2016,79 @@ a.support-option:hover .support-option__icon {
 }
 .protocol + .protocol { border-top: 1px solid var(--border); }
 
+/* Capability summary matrix */
+.platform-matrix {
+  padding-block: var(--space-2xl);
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--border);
+}
+.platform-matrix__title { margin: 0 0 var(--space-xs); font-size: var(--step-2); }
+.platform-matrix__lede  { margin: 0 0 var(--space-lg); color: var(--fg-muted); max-width: 62ch; }
+
+.matrix-wrap {
+  overflow-x: auto;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.matrix-wrap:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: -2px;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  text-align: left;
+}
+.matrix-table th,
+.matrix-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.matrix-table thead th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+  background: var(--bg-sunken);
+}
+.matrix-table tbody tr:last-child th,
+.matrix-table tbody tr:last-child td { border-bottom: 0; }
+.matrix-table tbody tr:hover { background: color-mix(in oklab, var(--brand-500) 4%, var(--bg-raised)); }
+.matrix-table tbody th { font-weight: 700; }
+.matrix-table tbody th a { text-decoration: none; color: var(--fg); }
+.matrix-table tbody th a:hover { color: var(--brand-700); text-decoration: underline; }
+
+.matrix-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-700);
+  background: color-mix(in oklab, var(--accent-500) 14%, var(--bg));
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+:root[data-theme="dark"] .matrix-badge { color: var(--accent-400); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .matrix-badge { color: var(--accent-400); }
+}
+.matrix-badge--outbound {
+  color: var(--fg-muted);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+}
+:root[data-theme="dark"] .matrix-badge--outbound { color: var(--fg-muted); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .matrix-badge--outbound { color: var(--fg-muted); }
+}
+
 .protocol__head {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2106,95 +2187,184 @@ a.support-option:hover .support-option__icon {
 }
 
 /* --------------------------------------------------------------------------
-  14e. Get started — install tabs + client example
+  14e. Get started — install tabs, client example, deployment, schemas
    -------------------------------------------------------------------------- */
 
 .install         { padding-block: var(--space-2xl); }
-.client-example  { padding-block: var(--space-2xl); border-top: 1px solid var(--border); }
+.client-example,
+.deploy-guide,
+.schemas-guide   { padding-block: var(--space-2xl); border-top: 1px solid var(--border); scroll-margin-top: 5rem; }
 
-.install-tabs {
-  display: grid;
-  gap: var(--space-md);
+.install-switcher {
   margin-top: var(--space-lg);
 }
 
-.install-tab {
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: border-color var(--dur-fast) var(--ease),
-              box-shadow var(--dur-fast) var(--ease);
+.install-switcher__tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
 }
-.install-tab[open] {
-  border-color: color-mix(in oklab, var(--brand-500) 30%, var(--border));
-  box-shadow: var(--shadow-md);
-}
+.install-switcher.tabs-ready .install-switcher__tabs { display: flex; }
 
-.install-tab summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-md) var(--space-lg);
-  cursor: pointer;
-  list-style: none;
-  font-weight: 600;
-}
-.install-tab summary::-webkit-details-marker { display: none; }
-.install-tab summary::marker                 { content: ""; }
-
-.install-tab__label {
+.install-switcher__tab {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-  color: var(--fg);
-  font-size: var(--step-1);
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--fg-muted);
+  font-weight: 600;
+  font-size: var(--step-0);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease),
+              background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
 }
-.install-tab__label svg { color: var(--brand-700); }
+.install-switcher__tab:hover {
+  color: var(--fg);
+  border-color: color-mix(in oklab, var(--brand-500) 35%, var(--border));
+}
+.install-switcher__tab[aria-selected="true"] {
+  border-color: var(--brand-500);
+  background: color-mix(in oklab, var(--brand-500) 10%, var(--bg-raised));
+  color: var(--fg);
+  box-shadow: var(--shadow-sm);
+}
+.install-switcher__tab[aria-selected="true"] svg { color: var(--brand-600); }
 
 .install-tab__hint {
-  font-size: var(--step--1);
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--fg-subtle);
-  text-transform: none;
-  letter-spacing: 0;
 }
 
-.install-tab__body {
-  padding: 0 var(--space-lg) var(--space-lg);
-  border-top: 1px solid var(--border);
+.install-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
 }
-.install-tab__body > * + * { margin-top: var(--space-md); }
-.install-tab__body p       { margin: 0; color: var(--fg-muted); }
-/* Inline code only — scoped to <p> so it doesn't hijack <code> inside
-   <pre class="code-block">, whose tokens are designed for the dark
-   charcoal block background and would be illegible on the inline peach. */
-.install-tab__body p code  {
+.install-panel + .install-panel { margin-top: var(--space-md); }
+.install-switcher.tabs-ready .install-panel { margin-top: 0; }
+.install-switcher.tabs-ready .install-panel__fallback-title { display: none; }
+.install-panel__fallback-title { margin: 0 0 var(--space-sm); font-size: var(--step-1); }
+
+.install-panel > * + * { margin-top: var(--space-md); }
+.install-panel p       { margin: 0; color: var(--fg-muted); }
+.install-panel p code  {
   font-size: 0.95em;
   background: var(--code-inline-bg);
   color: var(--code-inline-fg);
   padding: 0.08em 0.38em;
   border-radius: 4px;
 }
-.install-tab__body pre.code-block { margin-top: var(--space-md); }
 .install-tab__run {
   margin: 0;
-  padding-top: var(--space-sm);
+  padding-top: var(--space-xs);
   font-size: var(--step--1);
   color: var(--fg-subtle);
 }
 
-.client-example__grid {
+.schemas-grid {
   display: grid;
   grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+@media (min-width: 52rem) {
+  .schemas-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.schemas-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+.schemas-card h3 { margin: 0 0 var(--space-sm); font-size: var(--step-1); }
+.schemas-card p  { color: var(--fg-muted); }
+.schemas-card p:last-child { margin-bottom: 0; }
+.schemas-list { margin: var(--space-sm) 0 0; color: var(--fg-muted); }
+
+/* Copy-to-clipboard controls */
+.code-frame {
+  position: relative;
+}
+.code-frame > pre {
+  padding-top: calc(var(--space-lg) + 1.5rem);
+}
+.code-frame > .copy-btn {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 2;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease);
+}
+.copy-btn:hover {
+  color: var(--fg);
+  border-color: var(--brand-500);
+}
+.copy-btn.is-copied {
+  border-color: var(--accent-600);
+  color: var(--accent-700);
+  background: color-mix(in oklab, var(--accent-500) 14%, var(--bg-raised));
+}
+:root[data-theme="dark"] .copy-btn.is-copied { color: var(--accent-300); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .copy-btn.is-copied { color: var(--accent-300); }
+}
+
+.code-frame > .copy-btn,
+.protocol-switcher__pane-label .copy-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e7d8c9;
+}
+.code-frame > .copy-btn:hover,
+.protocol-switcher__pane-label .copy-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--brand-400);
+  color: #fff;
+}
+.code-frame > .copy-btn.is-copied,
+.protocol-switcher__pane-label .copy-btn.is-copied {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: #22d3ee;
+  color: #a5f3fc;
+}
+
+.client-example__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl);
   align-items: start;
   margin-top: var(--space-lg);
 }
 @media (min-width: 64rem) {
-  .client-example__grid { grid-template-columns: 1fr 1.2fr; }
+  .client-example__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 }
 
 .client-example__copy > * + * { margin-top: var(--space-md); }

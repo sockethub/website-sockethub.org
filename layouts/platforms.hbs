@@ -26,6 +26,112 @@
     </div>
   </header>
 
+  <!-- ============ Capability matrix ============ -->
+  <section class="platform-matrix" aria-labelledby="matrix-title">
+    <div class="container">
+      <h2 id="matrix-title" class="platform-matrix__title">At a glance</h2>
+      <p class="platform-matrix__lede">
+        Compare direction, connection model, and auth requirements before diving into the envelopes below.
+      </p>
+      <div class="matrix-wrap" tabindex="0" aria-label="Supported platforms capability matrix">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Direction</th>
+              <th scope="col">State</th>
+              <th scope="col">Auth</th>
+              <th scope="col">Schema</th>
+              <th scope="col">Guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="#irc">IRC</a></th>
+              <td><span class="matrix-badge">Bidirectional</span></td>
+              <td>Persistent</td>
+              <td>Nick (+ optional SASL password/token)</td>
+              <td><a href="/schemas/as2/platform/irc/v1/messages.schema.json">messages</a></td>
+              <td><a href="/use-cases/web-chat/">Web chat</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#xmpp">XMPP</a></th>
+              <td><span class="matrix-badge">Bidirectional</span></td>
+              <td>Persistent</td>
+              <td>JID + password</td>
+              <td><a href="/schemas/as2/platform/xmpp/v1/messages.schema.json">messages</a></td>
+              <td><a href="/use-cases/web-chat/">Web chat</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#email">Email</a></th>
+              <td><span class="matrix-badge">Read / Send</span></td>
+              <td>Persistent (IMAP)</td>
+              <td>Password or token</td>
+              <td><a href="/schemas/as2/platform/email/v1/messages.schema.json">messages</a></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#feeds">RSS / Atom</a></th>
+              <td><span class="matrix-badge">Fetch</span></td>
+              <td>Stateless</td>
+              <td>None</td>
+              <td><a href="/schemas/as2/platform/feeds/v1/messages.schema.json">messages</a></td>
+              <td><a href="/use-cases/rss-reader/">RSS reader</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#metadata">Metadata</a></th>
+              <td><span class="matrix-badge">Fetch</span></td>
+              <td>Stateless</td>
+              <td>None</td>
+              <td><a href="/schemas/as2/platform/metadata/v1/messages.schema.json">messages</a></td>
+              <td><a href="/use-cases/link-previews/">Link previews</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#caldav">CalDAV</a></th>
+              <td><span class="matrix-badge">Read / Write</span></td>
+              <td>Stateless</td>
+              <td>Basic / Digest or Bearer (none for ICS)</td>
+              <td><a href="/schemas/as2/platform/caldav/v1/messages.schema.json">messages</a></td>
+              <td><a href="/use-cases/ics-calendar/">ICS calendar</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#carddav">CardDAV</a></th>
+              <td><span class="matrix-badge">Read / Write</span></td>
+              <td>Stateless</td>
+              <td>Basic / Digest or Bearer</td>
+              <td><a href="/schemas/as2/platform/carddav/v1/messages.schema.json">messages</a></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#messenger">Messenger</a></th>
+              <td><span class="matrix-badge matrix-badge--outbound">Outbound only</span></td>
+              <td>Stateless</td>
+              <td>Meta Page token</td>
+              <td><a href="/schemas/as2/platform/messenger/v1/messages.schema.json">messages</a></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#instagram">Instagram</a></th>
+              <td><span class="matrix-badge matrix-badge--outbound">Outbound only</span></td>
+              <td>Stateless</td>
+              <td>Instagram / Page token</td>
+              <td><a href="/schemas/as2/platform/instagram/v1/messages.schema.json">messages</a></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#whatsapp">WhatsApp</a></th>
+              <td><span class="matrix-badge matrix-badge--outbound">Outbound only</span></td>
+              <td>Stateless</td>
+              <td>Meta Cloud API token</td>
+              <td><a href="/schemas/as2/platform/whatsapp/v1/messages.schema.json">messages</a></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ IRC ============ -->
   <section class="protocol" id="irc">
     <div class="container">

@@ -22,20 +22,35 @@
         </a>
       </header>
 
-      <div class="install-tabs">
-        <!-- npm -->
-        <details class="install-tab" open>
-          <summary>
-            <span class="install-tab__label">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-                <path d="M2 2h20v20h-8V10h-4v12H2z"/>
-              </svg>
-              npm
-            </span>
+      <div class="install-switcher" data-install-tabs>
+        <div class="install-switcher__tabs" role="tablist" aria-label="Installation methods">
+          <button type="button" role="tab" id="install-tab-npm" aria-controls="install-panel-npm" aria-selected="true" class="install-switcher__tab">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M2 2h20v20h-8V10h-4v12H2z"/>
+            </svg>
+            <span>npm</span>
             <span class="install-tab__hint">fastest way to try it</span>
-          </summary>
-          <div class="install-tab__body">
-            <p>Requires Node.js 20.19+ and a Redis instance reachable at <code>localhost:6379</code>:</p>
+          </button>
+          <button type="button" role="tab" id="install-tab-docker" aria-controls="install-panel-docker" aria-selected="false" tabindex="-1" class="install-switcher__tab">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M13.8 10.6h2.3v2.3h-2.3zm-3 0h2.3v2.3h-2.3zm-3 0h2.3v2.3H7.8zm-3 0h2.3v2.3H4.8zm3-3h2.3V10H7.8zm3 0h2.3V10h-2.3zm3 0h2.3V10h-2.3zm-6-3h2.3v2.3H7.8zm3 0h2.3v2.3h-2.3zM23 11.2s-1-.6-2.8-.4c-.2-1.5-1-2.2-1-2.2s-1 1.2-.8 2.7c.3 1.1-.3 2-1.5 2H1c-.2 1.7 0 6.6 5.5 7.7 4.5.9 9-1 11-5 .2 0 5 .2 5.5-4.7z"/>
+            </svg>
+            <span>Docker</span>
+            <span class="install-tab__hint">for deployment</span>
+          </button>
+          <button type="button" role="tab" id="install-tab-source" aria-controls="install-panel-source" aria-selected="false" tabindex="-1" class="install-switcher__tab">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
+            </svg>
+            <span>Source</span>
+            <span class="install-tab__hint">hack on it</span>
+          </button>
+        </div>
+
+        <!-- npm -->
+        <div id="install-panel-npm" role="tabpanel" aria-labelledby="install-tab-npm" class="install-panel">
+          <h3 class="install-panel__fallback-title">npm</h3>
+          <p>Requires Node.js 20.19+ and a Redis instance reachable at <code>localhost:6379</code>:</p>
 <pre class="code-block"><code><span class="tok-comment"># install the current release channel</span>
 npm install -g sockethub{{site.release.installTag}}
 
@@ -44,23 +59,13 @@ sockethub
 
 <span class="tok-comment"># or explore the bundled examples</span>
 sockethub --examples</code></pre>
-            <p class="install-tab__run">Running version: <code>{{site.release.version}}</code></p>
-          </div>
-        </details>
+          <p class="install-tab__run">Running version: <code>{{site.release.version}}</code></p>
+        </div>
 
         <!-- Docker -->
-        <details class="install-tab">
-          <summary>
-            <span class="install-tab__label">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-                <path d="M13.8 10.6h2.3v2.3h-2.3zm-3 0h2.3v2.3h-2.3zm-3 0h2.3v2.3H7.8zm-3 0h2.3v2.3H4.8zm3-3h2.3V10H7.8zm3 0h2.3V10h-2.3zm3 0h2.3V10h-2.3zm-6-3h2.3v2.3H7.8zm3 0h2.3v2.3h-2.3zM23 11.2s-1-.6-2.8-.4c-.2-1.5-1-2.2-1-2.2s-1 1.2-.8 2.7c.3 1.1-.3 2-1.5 2H1c-.2 1.7 0 6.6 5.5 7.7 4.5.9 9-1 11-5 .2 0 5 .2 5.5-4.7z"/>
-              </svg>
-              Docker
-            </span>
-            <span class="install-tab__hint">for deployment</span>
-          </summary>
-          <div class="install-tab__body">
-            <p>Bring up Sockethub + Redis with a single compose file:</p>
+        <div id="install-panel-docker" role="tabpanel" aria-labelledby="install-tab-docker" class="install-panel">
+          <h3 class="install-panel__fallback-title">Docker</h3>
+          <p>Bring up Sockethub + Redis with a single compose file:</p>
 <pre class="code-block"><code><span class="tok-comment"># docker-compose.yml</span>
 <span class="tok-key">services</span>:
   <span class="tok-key">redis</span>:
@@ -71,36 +76,25 @@ sockethub --examples</code></pre>
     <span class="tok-key">environment</span>:
       <span class="tok-key">REDIS_URL</span>: <span class="tok-str">redis://redis:6379</span>
     <span class="tok-key">depends_on</span>: [<span class="tok-str">redis</span>]</code></pre>
-            <p class="install-tab__run">
-              <code>docker compose up</code> — Sockethub is live on
-              <code>http://localhost:10550</code>.
-            </p>
-          </div>
-        </details>
+          <p class="install-tab__run">
+            <code>docker compose up</code> — Sockethub is live on
+            <code>http://localhost:10550</code>.
+          </p>
+        </div>
 
         <!-- Source -->
-        <details class="install-tab">
-          <summary>
-            <span class="install-tab__label">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-                <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
-              </svg>
-              Source
-            </span>
-            <span class="install-tab__hint">hack on it</span>
-          </summary>
-          <div class="install-tab__body">
-            <p>Clone the monorepo and run with <a href="https://bun.sh">Bun</a>:</p>
+        <div id="install-panel-source" role="tabpanel" aria-labelledby="install-tab-source" class="install-panel">
+          <h3 class="install-panel__fallback-title">Source</h3>
+          <p>Clone the monorepo and run with <a href="https://bun.sh">Bun</a>:</p>
 <pre class="code-block"><code>git clone https://github.com/sockethub/sockethub.git
 cd sockethub
 bun install
 bun run dev</code></pre>
-            <p class="install-tab__run">
-              This runs the full workspace with live reload. Changes in any
-              package are picked up by the running gateway.
-            </p>
-          </div>
-        </details>
+          <p class="install-tab__run">
+            This runs the full workspace with live reload. Changes in any
+            package are picked up by the running gateway.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -136,10 +130,11 @@ bun run dev</code></pre>
             an XMPP contact (for 1:1 you can skip the <code>join</code>).
           </p>
           <p>
-            Every emit returns an ack. We wrap that as a promise so each
-            step either resolves on success or throws — no silent failures,
-            no guessing at state. Incoming channel messages arrive on the
-            <code>message</code> listener in the same ActivityStreams 2.0 shape.
+            Each emit takes an acknowledgement callback, wrapped here with a
+            timeout so a dropped connection rejects instead of hanging (if a
+            call times out, the operation's outcome is unknown). Incoming
+            channel messages arrive on the <code>message</code> listener in the
+            same ActivityStreams 2.0 shape.
           </p>
         </div>
 <pre class="client-example__block"><code><span class="tok-comment">// npm: @sockethub/client + socket.io-client (or the bundle at /sockethub-client.js)</span>
@@ -162,9 +157,18 @@ sc.socket.on(<span class="tok-str">'message'</span>, (msg) =&gt; {
 <span class="tok-key">const</span> actor = { id: <span class="tok-str">`${nick}@irc.libera.chat`</span>, type: <span class="tok-str">'person'</span>, name: nick };
 <span class="tok-key">const</span> room  = { id: <span class="tok-str">'#sockethub@irc.libera.chat'</span>, type: <span class="tok-str">'room'</span>, name: <span class="tok-str">'#sockethub'</span> };
 
-<span class="tok-comment">// turn emit+ack into an awaitable step</span>
-<span class="tok-key">const</span> step = (event, activity) =&gt; <span class="tok-key">new</span> <span class="tok-key">Promise</span>((resolve, reject) =&gt; {
+<span class="tok-comment">// turn emit+ack into a bounded awaitable step</span>
+<span class="tok-key">const</span> step = (event, activity, ms = 10000) =&gt; <span class="tok-key">new</span> <span class="tok-key">Promise</span>((resolve, reject) =&gt; {
+  <span class="tok-key">let</span> settled = <span class="tok-key">false</span>;
+  <span class="tok-key">const</span> timer = setTimeout(() =&gt; {
+    <span class="tok-key">if</span> (settled) <span class="tok-key">return</span>;
+    settled = <span class="tok-key">true</span>;
+    reject(<span class="tok-key">new</span> <span class="tok-key">Error</span>(<span class="tok-str">'no acknowledgement before timeout (outcome unknown)'</span>));
+  }, ms);
   sc.socket.emit(event, activity, (ack) =&gt; {
+    <span class="tok-key">if</span> (settled) <span class="tok-key">return</span>;
+    settled = <span class="tok-key">true</span>;
+    clearTimeout(timer);
     <span class="tok-key">if</span> (ack?.error) reject(<span class="tok-key">new</span> <span class="tok-key">Error</span>(ack.error));
     <span class="tok-key">else</span>            resolve(ack);
   });
@@ -211,15 +215,166 @@ sc.socket.on(<span class="tok-str">'message'</span>, (msg) =&gt; {
     </div>
   </section>
 
+  <!-- ================== Deployment & configuration ================== -->
+  <section class="deploy-guide" id="deployment">
+    <div class="container">
+      <header class="section-header section-header--row">
+        <div>
+          <p class="section-header__eyebrow">Operations (5.x)</p>
+          <h2 class="section-header__title">Deployment &amp; configuration</h2>
+        </div>
+        <a class="section-header__link" href="/schemas/v/sockethub-config.json">Config schema →</a>
+      </header>
+
+      <div class="client-example__grid">
+        <div class="client-example__copy">
+          <p>
+            Sockethub 5.x loads <code>sockethub.config.json</code> from the
+            working directory (or the path passed via <code>--config</code> /
+            <code>SOCKETHUB_CONFIG</code>) and validates it strictly against
+            the <a href="/schemas/v/sockethub-config.json">configuration schema</a>.
+          </p>
+          <p>
+            <strong>Lock down origins &amp; platforms:</strong>
+            <code>sockethub.cors.origin</code> defaults to <code>*</code> for
+            local development. In production, set it to your app's origin (or a
+            comma-separated list) and trim <code>platforms</code> to only the
+            packages your app uses.
+          </p>
+          <p>
+            <strong>TLS &amp; reverse proxy:</strong> Terminate HTTPS in front
+            of Sockethub (Nginx, Caddy, or a load balancer). Proxy both
+            <code>GET /</code> (with <code>Accept: application/json</code> for
+            <code>SockethubClient.connect()</code> discovery) and the Socket.IO
+            path (<code>/sockethub</code> by default) with WebSocket
+            <code>Upgrade</code> / <code>Connection</code> headers. The example
+            sets <code>trustProxy: 1</code> assuming one trusted proxy that sets
+            <code>X-Forwarded-For</code> to the real client IP so per-IP rate
+            limits do not collapse onto the proxy.
+          </p>
+          <p>
+            <strong>Health &amp; egress safety:</strong> Point orchestrator
+            probes at <code>GET /health</code>. Network and fetch platforms
+            block private/loopback IP addresses by default to prevent SSRF;
+            only set <code>packageConfig["&lt;platform package&gt;"].allowPrivateAddresses: true</code>
+            in deployments with trusted clients that intentionally target
+            internal hosts.
+          </p>
+        </div>
+<pre class="code-block"><code>{
+  <span class="tok-key">"$schema"</span>: <span class="tok-str">"https://sockethub.org/schemas/v/sockethub-config.json"</span>,
+  <span class="tok-key">"examples"</span>: false,
+  <span class="tok-key">"platforms"</span>: [
+    <span class="tok-str">"@sockethub/platform-irc"</span>,
+    <span class="tok-str">"@sockethub/platform-feeds"</span>,
+    <span class="tok-str">"@sockethub/platform-metadata"</span>
+  ],
+  <span class="tok-key">"sockethub"</span>: {
+    <span class="tok-key">"host"</span>: <span class="tok-str">"127.0.0.1"</span>,
+    <span class="tok-key">"port"</span>: 10550,
+    <span class="tok-key">"trustProxy"</span>: 1,
+    <span class="tok-key">"cors"</span>: { <span class="tok-key">"origin"</span>: <span class="tok-str">"https://app.example.com"</span> }
+  },
+  <span class="tok-key">"redis"</span>: {
+    <span class="tok-key">"url"</span>: <span class="tok-str">"redis://127.0.0.1:6379"</span>
+  }
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== Schemas & error handling ================== -->
+  <section class="schemas-guide" id="schemas">
+    <div class="container">
+      <header class="section-header section-header--row">
+        <div>
+          <p class="section-header__eyebrow">Contracts (5.x)</p>
+          <h2 class="section-header__title">Schemas &amp; error handling</h2>
+        </div>
+        <a class="section-header__link" href="/platforms/">Platform envelopes →</a>
+      </header>
+
+      <div class="schemas-grid">
+        <div class="schemas-card">
+          <h3>Hosted JSON schemas &amp; contexts</h3>
+          <p>
+            In Sockethub 5.x, every activity is validated before it reaches a
+            worker. You can inspect the published schemas directly or reference
+            them in your editor:
+          </p>
+          <ul class="schemas-list">
+            <li><a href="/schemas/v/activity-stream.json"><code>/schemas/v/activity-stream.json</code></a> — base envelope schema</li>
+            <li><a href="/schemas/v/sockethub-config.json"><code>/schemas/v/sockethub-config.json</code></a> — server configuration schema</li>
+            <li><a href="/schemas/v/service-descriptor.json"><code>/schemas/v/service-descriptor.json</code></a> — discovery document schema</li>
+            <li><a href="/ns/context/v1.jsonld"><code>/ns/context/v1.jsonld</code></a> — canonical Sockethub JSON-LD context</li>
+          </ul>
+        </div>
+
+        <div class="schemas-card">
+          <h3>Predictable acknowledgements &amp; errors</h3>
+          <p>
+            Wait for <code>await sc.ready()</code> before building envelopes so
+            <code>sc.contextFor('&lt;platform&gt;')</code> resolves the active
+            platform context from the server.
+          </p>
+          <p>
+            Wrap <code>sc.socket.emit(...)</code> callbacks with an
+            application-level timeout so a dropped connection rejects instead
+            of hanging indefinitely. Distinguish a timeout (no reply received,
+            so the operation's outcome is unknown) from a server rejection in
+            <code>ack?.error</code>; recoverable protocol conditions include
+            stable markers you can match in code (such as
+            <code>caldav:conflict</code>, <code>carddav:conflict</code>, or
+            <code>meta:messaging-window-closed</code>).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="page-outro">
     <div class="container">
       <p class="page-outro__text">
         Looking for the deeper architecture?
-        <a class="button is-light" href="/how-it-works">How it works</a>
+        <a class="button is-light" href="/how-it-works/">How it works</a>
         <a class="button is-primary" href="https://github.com/sockethub/sockethub">Source on GitHub</a>
       </p>
     </div>
   </section>
 </article>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-install-tabs]');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    panels.forEach(function (p) { p.tabIndex = 0; });
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== tab.getAttribute('aria-controls');
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); activate(next, true); }
+      });
+    });
+    activate(tabs[0], false);
+    root.classList.add('tabs-ready');
+  })();
+</script>
 
 {{>footer}}
