@@ -1187,7 +1187,7 @@ img.theme-only-dark { display: none; }
   stroke-width: 1.4;
   filter: drop-shadow(0 2px 4px color-mix(in oklab, var(--envelope-ink) 30%, transparent));
   animation-name: fanout-route;
-  animation-duration: 12s;
+  animation-duration: 13s;
   animation-iteration-count: infinite;
   animation-timing-function: cubic-bezier(0.35, 0.08, 0.4, 1);
 }
@@ -1201,20 +1201,23 @@ img.theme-only-dark { display: none; }
   stroke-width: 2 !important;
   stroke-linecap: round;
   opacity: 0;
-  animation: fanout-payload 12s infinite;
+  animation: fanout-payload 13s infinite;
   animation-delay: inherit;
 }
 
-.fanout-envelope--irc       { --envelope-ink: var(--brand-400); --target-x: 430px; --target-y: 48px; animation-delay: 0s; }
-.fanout-envelope--xmpp      { --envelope-ink: var(--brand-500); --target-x: 430px; --target-y: 136px; animation-delay: 1.2s; }
-.fanout-envelope--email     { --envelope-ink: var(--brand-600); --target-x: 430px; --target-y: 224px; animation-delay: 2.4s; }
-.fanout-envelope--feeds     { --envelope-ink: var(--brand-700); --target-x: 430px; --target-y: 312px; animation-delay: 3.6s; }
-.fanout-envelope--metadata  { --envelope-ink: var(--brand-800); --target-x: 430px; --target-y: 400px; animation-delay: 4.8s; }
-.fanout-envelope--caldav    { --envelope-ink: var(--accent-400); --target-x: 646px; --target-y: 48px; animation-name: fanout-route-secondary; animation-delay: 6s; }
-.fanout-envelope--carddav   { --envelope-ink: var(--accent-500); --target-x: 646px; --target-y: 136px; animation-name: fanout-route-secondary; animation-delay: 7.2s; }
-.fanout-envelope--messenger { --envelope-ink: var(--accent-600); --target-x: 646px; --target-y: 224px; animation-name: fanout-route-secondary; animation-delay: 8.4s; }
-.fanout-envelope--instagram { --envelope-ink: var(--accent-700); --target-x: 646px; --target-y: 312px; animation-name: fanout-route-secondary; animation-delay: 9.6s; }
-.fanout-envelope--whatsapp  { --envelope-ink: var(--fg-muted); --target-x: 646px; --target-y: 400px; animation-name: fanout-route-secondary; animation-delay: 10.8s; }
+.fanout-envelope--irc       { --envelope-ink: var(--brand-400); --target-x: 430px; --target-y: 32px; animation-delay: 0s; }
+.fanout-envelope--xmpp      { --envelope-ink: var(--brand-500); --target-x: 430px; --target-y: 96px; animation-delay: 1s; }
+.fanout-envelope--email     { --envelope-ink: var(--brand-600); --target-x: 430px; --target-y: 160px; animation-delay: 2s; }
+.fanout-envelope--feeds     { --envelope-ink: var(--brand-700); --target-x: 430px; --target-y: 224px; animation-delay: 3s; }
+.fanout-envelope--metadata  { --envelope-ink: var(--brand-800); --target-x: 430px; --target-y: 288px; animation-delay: 4s; }
+.fanout-envelope--article   { --envelope-ink: var(--brand-400); --target-x: 430px; --target-y: 352px; animation-delay: 5s; }
+.fanout-envelope--media     { --envelope-ink: var(--brand-400); --target-x: 430px; --target-y: 416px; animation-delay: 6s; }
+.fanout-envelope--caldav    { --envelope-ink: var(--accent-400); --target-x: 646px; --target-y: 64px; animation-name: fanout-route-secondary; animation-delay: 7s; }
+.fanout-envelope--carddav   { --envelope-ink: var(--accent-500); --target-x: 646px; --target-y: 128px; animation-name: fanout-route-secondary; animation-delay: 8s; }
+.fanout-envelope--messenger { --envelope-ink: var(--accent-600); --target-x: 646px; --target-y: 192px; animation-name: fanout-route-secondary; animation-delay: 9s; }
+.fanout-envelope--instagram { --envelope-ink: var(--accent-700); --target-x: 646px; --target-y: 256px; animation-name: fanout-route-secondary; animation-delay: 10s; }
+.fanout-envelope--whatsapp  { --envelope-ink: var(--fg-muted); --target-x: 646px; --target-y: 320px; animation-name: fanout-route-secondary; animation-delay: 11s; }
+.fanout-envelope--webpush   { --envelope-ink: var(--fg-muted); --target-x: 646px; --target-y: 384px; animation-name: fanout-route-secondary; animation-delay: 12s; }
 
 /* Outbound: outlined envelope. 42–48%: the platform fills and seals it.
    Inbound: solid envelope in the platform colour, payload visible. */

@@ -190,6 +190,14 @@ Metalsmith(ROOT)
       description: site.description,
       site_url: site.url,
       feed_url: `${site.url}/feed.xml`,
+      // Give feed readers a link while preserving existing title-based GUIDs.
+      preprocess(item) {
+        if (!item.url) {
+          item.guid = item.guid || item.title;
+          item.url = item.canonical;
+        }
+        return item;
+      },
     })
   )
   .use(

@@ -22,7 +22,7 @@ RSS and Atom feeds and get their entries as JSON.
 ## Fetch an RSS or Atom feed from JavaScript
 
 Start a local Sockethub instance using the [installation guide](/get-started/).
-For a JavaScript app with a bundler, install `@sockethub/client` and
+For a JavaScript app with a bundler, install `@sockethub/client@next` and
 `socket.io-client`. This example uses the 5.0 beta API advertised on this site.
 
 ```js

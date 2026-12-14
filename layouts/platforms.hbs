@@ -6,10 +6,10 @@
       <p class="page-intro__eyebrow">Platforms</p>
       <h1 class="page-intro__title">Supported platforms</h1>
       <p class="page-intro__lede">
-        Each platform maps ActivityStreams 2.0 onto a specific network. Same
-        JSON envelope on the way in, same shape on the way back. If you need
-        more, the platform interface is small enough to implement in an
-        afternoon.
+        The 5.x CLI loads twelve platforms by default. Enable Web Push with
+        <a href="/get-started/#webpush">server keys</a>. For local testing,
+        <a href="https://github.com/sockethub/sockethub/tree/v5.0.0-beta.8/packages/platform-dummy">Dummy</a>
+        can echo messages or simulate errors without contacting an external service.
       </p>
       <nav class="platforms-toc" aria-label="Platform sections">
         {{#each site.platforms}}
@@ -24,7 +24,10 @@
     <div class="container">
       <h2 id="matrix-title" class="platform-matrix__title">At a glance</h2>
       <p class="platform-matrix__lede">
-        Compare direction, connection model, and auth requirements before diving into the envelopes below.
+        Send <code>credentials</code> envelopes on the <code>credentials</code> event and all other
+        requests on <code>message</code>. Wait for each acknowledgement and check
+        <code>ack?.error</code> before continuing. Replace sample IDs, URLs and secrets at runtime.
+        The <a href="/get-started/">client example</a> builds each context with <code>sc.contextFor()</code>.
       </p>
       <div class="matrix-wrap" tabindex="0" aria-label="Supported platforms capability matrix">
         <table class="matrix-table">
@@ -46,7 +49,7 @@
               <td>{{this.state}}</td>
               <td>{{this.auth}}</td>
               <td><a href="{{this.schema}}">messages</a></td>
-              <td>{{#if this.guide}}<a href="{{this.guide.href}}">{{this.guide.label}}</a>{{else}}—{{/if}}</td>
+              <td>{{#if this.guide}}<a href="{{this.guide.href}}">{{this.guide.label}}</a>{{else}}<a href="https://github.com/sockethub/sockethub/tree/v5.0.0-beta.8/packages/platform-{{this.id}}">API guide</a>{{/if}}</td>
             </tr>
             {{/each}}
           </tbody>
@@ -76,23 +79,21 @@
       <div class="protocol__body">
         <p>
           Speak to any IRC network — Libera, OFTC, your local. Sockethub
-          handles reconnects, PINGs, and nick collision for you.
+          handles PINGs and nick collisions. If the IRC connection drops,
+          issue <code>connect</code> again and rejoin your channels.
         </p>
 
         <p class="protocol__flow-note">
           The full IRC flow is
           <strong>credentials → connect → join → send</strong>.
-          Each envelope shares the same <code>@context</code>; only
-          <code>type</code> and the target change.
+          Use <code>query</code> for channel lists or attendance and
+          <code>update</code> for nick or topic changes. Use <code>leave</code>
+          to exit a channel and <code>disconnect</code> to close the connection.
         </p>
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/irc/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="irc"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
   <span class="tok-key">"actor"</span>:  {
     <span class="tok-key">"id"</span>:   <span class="tok-str">"alice@irc.libera.chat"</span>,
@@ -111,14 +112,14 @@
 
         <h3 class="protocol__section">2. Connect</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="irc"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"connect"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"alice"</span> }
 }</code></pre>
 
         <h3 class="protocol__section">3. Join a channel</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="irc"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"join"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@irc.libera.chat"</span>,     <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"alice"</span> },
   <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"#sockethub@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"#sockethub"</span> }
@@ -126,7 +127,7 @@
 
         <h3 class="protocol__section">4. Send a message</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="irc"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@irc.libera.chat"</span>,     <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"alice"</span> },
   <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"#sockethub@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"#sockethub"</span> },
@@ -165,16 +166,13 @@
           Full XMPP MUC flow is
           <strong>credentials → connect → join → send</strong>. For a 1:1
           message to a contact, skip <code>join</code> and target the
-          person JID directly (shown at the end).
+          person JID directly. Use <code>leave</code> to exit a room and
+          <code>disconnect</code> to close the connection.
         </p>
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/xmpp/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="xmpp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
   <span class="tok-key">"actor"</span>:  {
     <span class="tok-key">"id"</span>:   <span class="tok-str">"alice@chat.example"</span>,
@@ -191,14 +189,14 @@
 
         <h3 class="protocol__section">2. Connect</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="xmpp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"connect"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> }
 }</code></pre>
 
         <h3 class="protocol__section">3. Join a room (MUC)</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="xmpp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"join"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>,              <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"sockethub@conference.chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span> }
@@ -206,7 +204,7 @@
 
         <h3 class="protocol__section">4a. Send to the room</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="xmpp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>,              <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"sockethub@conference.chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span> },
@@ -215,11 +213,67 @@
 
         <h3 class="protocol__section">4b. Send 1:1 to a contact (no join needed)</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="xmpp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"bob@chat.example"</span>,   <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"ping"</span> }
+}</code></pre>
+
+        <h3 class="protocol__section">Request the roster after connecting</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="xmpp"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"query"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"roster"</span> }
+}</code></pre>
+        <p>
+          Read contacts from <code>object.items</code>. Requesting the roster also
+          subscribes this resource to subsequent roster changes.
+          Manage contacts with <code>request-friend</code>, <code>make-friend</code>
+          and <code>remove-friend</code>.
+        </p>
+
+        <h3 class="protocol__section">Page through room history (XEP-0313)</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="xmpp"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"query"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"sockethub@conference.chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"mam"</span>, <span class="tok-key">"max"</span>: 50, <span class="tok-key">"before"</span>: true, <span class="tok-key">"queryId"</span>: <span class="tok-str">"room-1"</span> }
+}</code></pre>
+        <p>
+          Listen for <code>send</code> activities before querying. Match archived messages by
+          <code>object["xmpp:mam"].queryId</code>. When the completion reports
+          <code>object.complete: false</code>, pass <code>object.first</code> as
+          <code>before</code> for the previous page. To skip duplicate room history,
+          include <code>{ "type": "join", "history": false }</code> as the join object.
+          Wait for the room to confirm the join before sending.
+        </p>
+
+        <h3 class="protocol__section">Synchronize read state across devices (XEP-0490)</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="xmpp"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"query"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"displayed"</span> }
+}</code></pre>
+        <p>
+          Before this query and after reconnecting, send an <code>update</code> with
+          <code>object</code> set to <code>{ "type": "presence", "presence": "online" }</code>.
+          The reply lists the last displayed stanza per chat in <code>object.entries</code>.
+          Before publishing, query with <code>object.type</code> set to <code>server-info</code>
+          and check that <code>object["xmpp:displayed"].publishOptions</code> is true.
+          Use the actual stanza ID of the last message the user saw.
+        </p>
+
+        <h3 class="protocol__section">Publish the last displayed message</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="xmpp"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"update"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"sockethub@conference.chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"displayed"</span>, <span class="tok-key">"stanzaId"</span>: <span class="tok-str">"sid-4"</span>, <span class="tok-key">"publishOptions"</span>: true }
 }</code></pre>
       </div>
     </div>
@@ -262,11 +316,7 @@
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/email/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="email"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"Alice Example"</span> },
   <span class="tok-key">"object"</span>: {
@@ -287,14 +337,14 @@
 
         <h3 class="protocol__section">2. Connect</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="email"}}
   <span class="tok-key">"type"</span>:  <span class="tok-str">"connect"</span>,
   <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> }
 }</code></pre>
 
         <h3 class="protocol__section">3. Fetch a page of messages</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="email"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: {
@@ -306,15 +356,16 @@
         <p>
           The reply is a <code>collection</code> of <code>post</code>
           activities (sender as actor, a <code>message</code> as object) plus
-          per-folder <code>cursors</code> and <code>hasMore</code>. Send the
-          cursors back in the next <code>fetch</code> to get the next page.
+          per-folder <code>cursors</code> and <code>hasMore</code>. Merge returned
+          cursors into your saved map and pass it in the next <code>fetch</code>
+          while <code>hasMore</code> is true, even for an empty page.
           Attachments are listed by filename and type; their contents are
           never returned.
         </p>
 
         <h3 class="protocol__section">4. Watch a folder for new mail</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="email"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"watch"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: { <span class="tok-key">"folder"</span>: <span class="tok-str">"INBOX"</span> }
@@ -327,7 +378,7 @@
 
         <h3 class="protocol__section">5. Send</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="email"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span>, <span class="tok-key">"name"</span>: <span class="tok-str">"Alice Example"</span> },
   <span class="tok-key">"object"</span>: {
@@ -358,7 +409,7 @@
         </div>
         <div>
           <h2 class="protocol__name">{{site.platformsById.feeds.name}}</h2>
-          <p class="protocol__sub">Fetch, parse, and stream updates from feeds.</p>
+          <p class="protocol__sub">Fetch and parse RSS and Atom feeds on demand.</p>
         </div>
         <a class="protocol__link" href="https://www.npmjs.com/package/{{site.platformsById.feeds.npm}}" target="_blank" rel="noopener">
           {{site.platformsById.feeds.npm}} ↗
@@ -375,11 +426,7 @@
 
         <h3 class="protocol__section">Fetch once</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/feeds/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="feeds"}}
   <span class="tok-key">"type"</span>:  <span class="tok-str">"fetch"</span>,
   <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://blog.example/feed.xml"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"feed"</span> }
 }</code></pre>
@@ -391,7 +438,7 @@
           <code>limit</code> to fetch only what's new:
         </p>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="feeds"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"https://blog.example/feed.xml"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"feed"</span> },
   <span class="tok-key">"object"</span>: { <span class="tok-key">"since"</span>: <span class="tok-str">"2026-11-01T00:00:00Z"</span>, <span class="tok-key">"limit"</span>: 10 }
@@ -429,11 +476,7 @@
 
         <h3 class="protocol__section">Fetch metadata for a URL</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/metadata/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="metadata"}}
   <span class="tok-key">"type"</span>:  <span class="tok-str">"fetch"</span>,
   <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://blog.example/article"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> }
 }</code></pre>
@@ -444,6 +487,93 @@
           empty), <code>url</code>, <code>favicon</code>, and — when the page
           declares one — an <code>event</code> with its name, start, end,
           location, and status.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Article ============ -->
+  <section class="protocol" id="{{site.platformsById.article.id}}">
+    <div class="container">
+      <header class="protocol__head">
+        <div class="protocol__glyph" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            {{{site.platformsById.article.icon}}}
+          </svg>
+        </div>
+        <div>
+          <h2 class="protocol__name">{{site.platformsById.article.name}}</h2>
+          <p class="protocol__sub">{{site.platformsById.article.description}}</p>
+        </div>
+        <a class="protocol__link" href="https://www.npmjs.com/package/{{site.platformsById.article.npm}}" target="_blank" rel="noopener">
+          {{site.platformsById.article.npm}} ↗
+        </a>
+        <span class="protocol__badge">New in 5.0</span>
+      </header>
+
+      <div class="protocol__body">
+        <p>
+          Use <code>fetch</code> for a reading list. Set <code>actor.id</code> to the page URL.
+          Sockethub reads the HTML without cookies or JavaScript and strips out images.
+          Omit <code>object</code> for a live request only. With <code>archive: true</code>,
+          Sockethub can ask the Wayback Machine for a snapshot if the live page fails
+          and the operator allows archive fallback.
+        </p>
+
+        <h3 class="protocol__section">Extract an article</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="article"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"fetch"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://sockethub.org/news/release-500-beta/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"article"</span>, <span class="tok-key">"archive"</span>: true }
+}</code></pre>
+        <p>
+          Read Markdown from <code>object.content</code> and sanitize it before rendering.
+          Check <code>confidence</code> for possible listings, <code>partial</code> for previews
+          and <code>source</code> for live or archived text. An archived result includes
+          the snapshot URL and time in <code>object.archived</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Media ============ -->
+  <section class="protocol" id="{{site.platformsById.media.id}}">
+    <div class="container">
+      <header class="protocol__head">
+        <div class="protocol__glyph" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            {{{site.platformsById.media.icon}}}
+          </svg>
+        </div>
+        <div>
+          <h2 class="protocol__name">{{site.platformsById.media.name}}</h2>
+          <p class="protocol__sub">{{site.platformsById.media.description}}</p>
+        </div>
+        <a class="protocol__link" href="https://www.npmjs.com/package/{{site.platformsById.media.npm}}" target="_blank" rel="noopener">
+          {{site.platformsById.media.npm}} ↗
+        </a>
+        <span class="protocol__badge">New in 5.0</span>
+      </header>
+
+      <div class="protocol__body">
+        <p>
+          Pass the referring page as the actor and an image URL from
+          <a href="#metadata">Metadata</a> as <code>object.url</code>.
+          Relative URLs resolve against the page. Only images are supported.
+        </p>
+
+        <h3 class="protocol__section">Download a favicon</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="media"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"download"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://sockethub.org/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"image"</span>, <span class="tok-key">"url"</span>: <span class="tok-str">"/favicon.ico"</span> }
+}</code></pre>
+        <p>
+          The reply contains base64 bytes in <code>object.data</code>, the detected
+          <code>mediaType</code>, byte <code>size</code> and final <code>url</code>.
+          Display SVG through an <code>&lt;img&gt;</code> element to keep scripts out of the page.
         </p>
       </div>
     </div>
@@ -478,19 +608,17 @@
         </p>
 
         <p class="protocol__flow-note">
-          The full CalDAV flow is
-          <strong>credentials → fetch → query / create / update / delete</strong>.
+          For <a href="/use-cases/ics-calendar/">published ICS calendars</a>,
+          use <code>read</code> without credentials. For an account, use
+          <strong>credentials → fetch → query / sync / create / update / delete</strong>.
           <code>fetch</code> discovers your calendars; every later request
-          targets one of the discovered calendar URLs.
+          targets one of the discovered calendar URLs. For iCloud, discovery can
+          return a partition host instead of the service root.
         </p>
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/caldav/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="caldav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
   <span class="tok-key">"actor"</span>:  {
     <span class="tok-key">"id"</span>:   <span class="tok-str">"caldav:alice"</span>,
@@ -504,7 +632,7 @@
 }</code></pre>
         <p>
           <code>token</code> is sent as an HTTP Bearer token (your app runs the
-          OAuth flow itself). For Basic auth — typically an app password —
+          OAuth flow itself). For Basic or Digest auth
           replace it with <code>username</code> and <code>password</code>. The
           URL can be a service root; discovery also tries
           <code>/.well-known/caldav</code>.
@@ -512,7 +640,7 @@
 
         <h3 class="protocol__section">2. Discover calendars</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="caldav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"caldav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> }
 }</code></pre>
@@ -525,7 +653,7 @@
 
         <h3 class="protocol__section">3. Query events in a date range</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="caldav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"query"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"caldav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: {
@@ -540,13 +668,15 @@
 }</code></pre>
         <p>
           Each returned item carries its resource <code>id</code>,
-          <code>uid</code>, and <code>etag</code> — keep the ETag for later
-          update or delete requests.
+          <code>uid</code>, <code>etag</code> and <code>updateSupported</code>.
+          Use the read-only <code>created</code> and <code>lastModified</code>
+          timestamps when available. Skip edits when <code>updateSupported</code>
+          is false to avoid losing calendar data.
         </p>
 
         <h3 class="protocol__section">4. Create an event</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="caldav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"create"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"caldav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: {
@@ -563,10 +693,29 @@
 }</code></pre>
         <p>
           Events and tasks support recurrence, attendees, reminders, and
-          attachments. <code>update</code> and <code>delete</code> send the
+          attachments. Set <code>recurrence.until</code> to a date for all-day
+          events or an RFC 3339 timestamp for timed events.
+          <code>update</code> and <code>delete</code> send the
           item's <code>etag</code>; if another client changed it in the
           meantime you get <code>caldav:conflict</code> back — query again and
           retry with the fresh ETag.
+        </p>
+
+        <h3 class="protocol__section">5. Sync changes (RFC 6578)</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="caldav"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"sync"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"caldav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://calendar.example/calendars/alice/personal/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"calendar"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"tokenOnly"</span>: true }
+}</code></pre>
+        <p>
+          Take this checkpoint before querying a subset, or omit <code>object</code>
+          for a full initial sync. Store the returned <code>syncToken</code> per collection.
+          Pass it back as <code>object.syncToken</code>, apply <code>items</code> and
+          <code>removed</code>, and repeat with the new token while <code>truncated</code>
+          is true. Start over on <code>caldav:sync-token-invalid</code> and fall back
+          to <code>query</code> on <code>caldav:sync-unsupported</code>.
         </p>
       </div>
     </div>
@@ -603,18 +752,14 @@
 
         <p class="protocol__flow-note">
           The full CardDAV flow is
-          <strong>credentials → fetch → query / create / update / delete</strong>.
+          <strong>credentials → fetch → query / sync / create / update / delete</strong>.
           <code>fetch</code> discovers your address books; every later request
           targets one of the discovered address book URLs.
         </p>
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/carddav/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="carddav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
   <span class="tok-key">"actor"</span>:  {
     <span class="tok-key">"id"</span>:   <span class="tok-str">"carddav:alice"</span>,
@@ -637,7 +782,7 @@
 
         <h3 class="protocol__section">2. Discover address books</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="carddav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"carddav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> }
 }</code></pre>
@@ -648,7 +793,7 @@
 
         <h3 class="protocol__section">3. Search contacts</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="carddav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"query"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"carddav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: {
@@ -673,7 +818,7 @@
 
         <h3 class="protocol__section">4. Create a contact</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="carddav"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"create"</span>,
   <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"carddav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: {
@@ -694,9 +839,93 @@
           The platform reads vCard 3.0 and 4.0 and writes vCard 4.0.
           <code>update</code> sends the complete contact back with its
           <code>etag</code>; properties your app doesn't understand are
-          preserved rather than erased. If another client changed the card in
+          preserved. Set <code>organization</code> to an empty string to clear it.
+          If another client changed the card in
           the meantime you get <code>carddav:conflict</code> back — query again
           and retry with the fresh ETag.
+        </p>
+
+        <h3 class="protocol__section">5. Sync changes (RFC 6578)</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="carddav"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"sync"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"carddav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://contacts.example/addressbooks/alice/personal/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"addressBook"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"tokenOnly"</span>: true }
+}</code></pre>
+        <p>
+          Take this checkpoint before querying a subset, or omit <code>object</code>
+          for a full initial sync. Store the returned <code>syncToken</code> per collection.
+          Pass it back as <code>object.syncToken</code>, apply <code>items</code> and
+          <code>removed</code>, and repeat with the new token while <code>truncated</code>
+          is true. Start over on <code>carddav:sync-token-invalid</code> and fall back
+          to <code>query</code> on <code>carddav:sync-unsupported</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Web Push ============ -->
+  <section class="protocol" id="{{site.platformsById.webpush.id}}">
+    <div class="container">
+      <header class="protocol__head">
+        <div class="protocol__glyph" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            {{{site.platformsById.webpush.icon}}}
+          </svg>
+        </div>
+        <div>
+          <h2 class="protocol__name">{{site.platformsById.webpush.name}}</h2>
+          <p class="protocol__sub">{{site.platformsById.webpush.description}}</p>
+        </div>
+        <a class="protocol__link" href="https://www.npmjs.com/package/{{site.platformsById.webpush.npm}}" target="_blank" rel="noopener">
+          {{site.platformsById.webpush.npm}} ↗
+        </a>
+        <span class="protocol__badge">New in 5.0</span>
+      </header>
+
+      <div class="protocol__body">
+        <p>
+          <a href="/get-started/#webpush">Enable Web Push</a> first. Subscribe in the browser
+          with <code>sc.descriptor.webpush.publicKey</code>. Use the app URL as the actor
+          and the subscription endpoint as the target. Replace the sample content with
+          the complete RFC 8291 encrypted body (up to 4096 bytes) encoded as base64 or
+          base64url. Keep subscription keys in the app.
+        </p>
+
+        <h3 class="protocol__section">Send now</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="webpush"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"send"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://app.example/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://web.push.apple.com/example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"service"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"push"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"ZXhhbXBsZQ=="</span>, <span class="tok-key">"ttl"</span>: 3600 }
+}</code></pre>
+        <p>
+          Check the push service result in <code>object.status</code>.
+          If <code>sc.descriptor.webpush.scheduling</code> is true, you can also
+          replace the subscription’s entire pending list. Set <code>deliverAt</code>
+          to a future UTC time within the server limit (60 days by default).
+          Send an empty <code>items</code> array to cancel. Keep the endpoint
+          private because anyone with it can replace the schedule.
+        </p>
+
+        <h3 class="protocol__section">Schedule a reminder</h3>
+        <pre class="envelope-block"><code>{
+  {{>platform_context platform="webpush"}}
+  <span class="tok-key">"type"</span>: <span class="tok-str">"schedule"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://app.example/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://web.push.apple.com/example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"service"</span> },
+  <span class="tok-key">"object"</span>: {
+    <span class="tok-key">"type"</span>: <span class="tok-str">"schedule"</span>,
+    <span class="tok-key">"items"</span>: [{ <span class="tok-key">"deliverAt"</span>: <span class="tok-str">"2027-01-15T08:00:00Z"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"ZXhhbXBsZQ=="</span> }]
+  }
+}</code></pre>
+        <p>
+          Delivery continues after the app closes. Use a notification tag in your
+          service worker to handle repeats. See the
+          <a href="https://github.com/sockethub/sockethub/tree/v5.0.0-beta.8/packages/platform-webpush">Web Push guide</a>
+          for retry rules and delivery limits.
         </p>
       </div>
     </div>
@@ -737,13 +966,9 @@
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/messenger/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="messenger"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;account id&gt;"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"123456789012345"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: {
     <span class="tok-key">"type"</span>:       <span class="tok-str">"credentials"</span>,
     <span class="tok-key">"token"</span>:      <span class="tok-str">"…"</span>,
@@ -759,10 +984,10 @@
 
         <h3 class="protocol__section">2. Send a text message</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="messenger"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;account id&gt;"</span>,   <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
-  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;recipient id&gt;"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"123456789012345"</span>,   <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"987654321098765"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"Hello from Sockethub!"</span> }
 }</code></pre>
         <p>
@@ -814,13 +1039,9 @@
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/instagram/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="instagram"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;account id&gt;"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"123456789012345"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: {
     <span class="tok-key">"type"</span>:       <span class="tok-str">"credentials"</span>,
     <span class="tok-key">"token"</span>:      <span class="tok-str">"…"</span>,
@@ -838,10 +1059,10 @@
 
         <h3 class="protocol__section">2. Send a text message</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="instagram"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;account id&gt;"</span>,   <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
-  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;recipient id&gt;"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"123456789012345"</span>,   <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"987654321098765"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"Hello from Sockethub!"</span> }
 }</code></pre>
         <p>
@@ -894,13 +1115,9 @@
 
         <h3 class="protocol__section">1. Credentials</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [
-    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/whatsapp/v1.jsonld"</span>
-  ],
+  {{>platform_context platform="whatsapp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"credentials"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;phone number id&gt;"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"123456789012345"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: {
     <span class="tok-key">"type"</span>:       <span class="tok-str">"credentials"</span>,
     <span class="tok-key">"token"</span>:      <span class="tok-str">"…"</span>,
@@ -917,9 +1134,9 @@
 
         <h3 class="protocol__section">2. Send a text message</h3>
         <pre class="envelope-block"><code>{
-  <span class="tok-key">"@context"</span>: [ <span class="tok-comment">/* as above */</span> ],
+  {{>platform_context platform="whatsapp"}}
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"&lt;phone number id&gt;"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"123456789012345"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"+15551234567"</span>,         <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
   <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"Hello from Sockethub!"</span> }
 }</code></pre>

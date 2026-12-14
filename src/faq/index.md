@@ -20,7 +20,8 @@ between your app and those services.
 
 Sockethub supports IRC and XMPP chat, email over IMAP and SMTP, RSS and Atom
 feeds, CalDAV calendars and tasks, CardDAV contacts, metadata extraction for
-link previews, and outgoing Messenger, Instagram, and WhatsApp messages. You can also
+link previews, article extraction, image downloads, Web Push notifications,
+and outgoing Messenger, Instagram, and WhatsApp messages. You can also
 build custom platforms. See the [platforms guide](/platforms/) for details.
 
 ## How does Sockethub compare with using each protocol's client directly?
@@ -46,14 +47,15 @@ Redis; reconnects get a fresh key and Sockethub attempts to delete the old
 credential records on disconnect. Separately, BullMQ job payloads are encrypted
 with a server-instance key before enqueueing in Redis as temporary queue
 storage; Sockethub does not maintain a user database, long-term secret vault,
-or persistent message archive.
+or persistent message archive. [Scheduled Web Push](/get-started/#webpush)
+uses a separate, persistent server secret to encrypt pending schedules in Redis.
 
 ## Why does Sockethub require Redis?
 
-Redis backs BullMQ, which queues jobs and events between the Socket.IO gateway
+Redis backs BullMQ, which queues jobs between the Socket.IO gateway
 and the isolated per-platform worker processes, and holds encrypted per-session
 credentials for the lifetime of a connection. Keeping workers out-of-process
-means a stuck IRC reconnect or malformed feed cannot crash the gateway or stall
+means a stalled IRC connection or malformed feed cannot crash the gateway or stall
 other protocols.
 
 ## Can I use Sockethub from Node.js or server-side code, not just browsers?
@@ -98,7 +100,7 @@ a client example, and [production deployment &amp; configuration](/get-started/#
     {
       "@type": "Question",
       "name": "Which protocols and services does Sockethub support?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sockethub supports IRC and XMPP chat, email over IMAP and SMTP, RSS and Atom feeds, CalDAV calendars and tasks, CardDAV contacts, metadata extraction for link previews, and outgoing Messenger, Instagram, and WhatsApp messages. You can also build custom platforms." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Sockethub supports IRC and XMPP chat, email over IMAP and SMTP, RSS and Atom feeds, CalDAV calendars and tasks, CardDAV contacts, metadata extraction for link previews, article extraction, image downloads, Web Push notifications, and outgoing Messenger, Instagram, and WhatsApp messages. You can also build custom platforms." }
     },
     {
       "@type": "Question",
@@ -113,12 +115,12 @@ a client example, and [production deployment &amp; configuration](/get-started/#
     {
       "@type": "Question",
       "name": "How are credentials stored and protected?",
-      "acceptedAnswer": { "@type": "Answer", "text": "When a client connects, Sockethub generates an ephemeral per-session encryption key. Credentials submitted for that session are encrypted with that key in Redis; reconnects get a fresh key and Sockethub attempts to delete the old credential records on disconnect. Separately, BullMQ job payloads are encrypted with a server-instance key in Redis as temporary queue storage." }
+      "acceptedAnswer": { "@type": "Answer", "text": "When a client connects, Sockethub generates an ephemeral per-session encryption key. Credentials submitted for that session are encrypted with that key in Redis; reconnects get a fresh key and Sockethub attempts to delete the old credential records on disconnect. Separately, BullMQ job payloads are encrypted with a server-instance key in Redis as temporary queue storage. Scheduled Web Push uses a separate, persistent server secret to encrypt pending schedules in Redis." }
     },
     {
       "@type": "Question",
       "name": "Why does Sockethub require Redis?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Redis backs BullMQ, which queues jobs and events between the Socket.IO gateway and the isolated per-platform worker processes, and holds encrypted per-session credentials for the lifetime of a connection." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Redis backs BullMQ, which queues jobs between the Socket.IO gateway and the isolated per-platform worker processes, and holds encrypted per-session credentials for the lifetime of a connection." }
     },
     {
       "@type": "Question",

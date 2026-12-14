@@ -40,8 +40,8 @@ After those steps succeed, this request sends a message to that channel:
 sc.socket.emit('message', {
   '@context': sc.contextFor('irc'),
   type: 'send',
-  actor: { id: 'alice@irc.libera.chat', type: 'person', name: 'alice' },
-  target: { id: '#sockethub@irc.libera.chat', type: 'room', name: '#sockethub' },
+  actor,
+  target: room,
   object: { type: 'message', content: 'Hello from the community website!' }
 }, result => {
   if (result?.error) {
@@ -52,10 +52,18 @@ sc.socket.emit('message', {
 });
 ```
 
-Here, `sc` is the connected client from the setup example. The actor must match
+Reuse `sc`, `actor`, and `room` from the setup example. The actor must match
 the account you connected, and the target must match the channel you joined.
 Listen for incoming `message` events to update your conversation view. The
 [IRC and XMPP examples](/platforms/) cover credentials, rooms, and direct messages.
+
+## Restore an XMPP conversation
+
+After connecting, [request the roster and archived messages](/platforms/#xmpp)
+from the XMPP server. Match replies to the history request with `queryId` and
+deduplicate live and archived messages using their stanza IDs. If the server
+supports XEP-0490, synchronize the last displayed message across devices.
+After a reconnect, send presence again and rejoin rooms.
 
 ## Decide what your chat app owns
 
