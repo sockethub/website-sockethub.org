@@ -54,12 +54,15 @@
 <pre class="code-block"><code><span class="tok-comment"># install the current release channel</span>
 npm install -g sockethub{{site.release.installTag}}
 
-<span class="tok-comment"># start with the example catalog at http://localhost:10550/examples</span>
+<span class="tok-comment"># start the gateway with examples enabled</span>
 sockethub --examples</code></pre>
           <p class="install-tab__run">Release: <code>{{site.release.version}}</code></p>
-          <p>For just the gateway, run <code>sockethub</code>. The catalog marks examples
+          <p>For just the gateway, run <code>sockethub</code>.</p>
+          {{#ifChannel "next"}}
+          <p>The catalog at <code>http://localhost:10550/examples</code> marks examples
             for disabled platforms as off. See <a href="/platforms/">all platform requests</a>
             for actions without a demo page.</p>
+          {{/ifChannel}}
         </div>
 
         <!-- Docker -->
@@ -107,6 +110,16 @@ bun run dev</code></pre>
         <a class="section-header__link" href="/platforms">All platforms →</a>
       </header>
 
+      {{#ifChannel "stable"}}
+      <p>
+        Sockethub {{site.release.version}} bundles its browser client. Load
+        <code>/socket.io.js</code>, <code>/activity-streams.min.js</code>, then
+        <code>/sockethub-client.js</code> from your gateway in that order.
+        With <code>sockethub --examples</code> running, open
+        <code>http://localhost:10550/examples/irc</code> for a working 4.x client.
+        The configuration and schema sections below cover 5.x.
+      </p>
+      {{else}}
       <div class="client-example__grid">
         <div class="client-example__copy">
           <p>
@@ -118,7 +131,7 @@ bun run dev</code></pre>
           </p>
           <p>
             Install it with
-            <code>npm install @sockethub/client@next socket.io-client</code>, or
+            <code>npm install @sockethub/client{{site.release.installTag}} socket.io-client</code>, or
             for plain scripts load <code>/socket.io.js</code> before
             <code>/sockethub-client.js</code>.
           </p>
@@ -137,7 +150,7 @@ bun run dev</code></pre>
             same ActivityStreams 2.0 shape.
           </p>
         </div>
-<pre class="client-example__block"><code><span class="tok-comment">// ES module with @sockethub/client@next and socket.io-client</span>
+<pre class="client-example__block"><code><span class="tok-comment">// ES module with @sockethub/client{{site.release.installTag}} and socket.io-client</span>
 <span class="tok-key">import</span> SockethubClient <span class="tok-key">from</span> <span class="tok-str">'@sockethub/client'</span>;
 
 <span class="tok-comment">// discovers the Socket.IO endpoint from the server's base URL</span>
@@ -212,6 +225,7 @@ sc.socket.on(<span class="tok-str">'message'</span>, (msg) =&gt; {
   console.error(<span class="tok-str">'sockethub:'</span>, err.message);
 }</code></pre>
       </div>
+      {{/ifChannel}}
     </div>
   </section>
 
@@ -285,10 +299,12 @@ sc.socket.on(<span class="tok-str">'message'</span>, (msg) =&gt; {
       <p>
         The CLI loads Article and Media by default. If you maintain a platform list,
         add <code>@sockethub/platform-article</code> and <code>@sockethub/platform-media</code>
-        to use them. Web Push needs server keys. From the config directory, run this once
-        with your own contact URI and restart Sockethub.
+        to use them. Web Push needs server keys. Use your own contact URI
+        and replace <code>./sockethub.config.json</code> with the file your server
+        reads, including any path set via <code>--config</code> or
+        <code>SOCKETHUB_CONFIG</code>. Restart Sockethub after running the command.
       </p>
-      <pre class="code-block"><code>sockethub --write-config-webpush-enabled --webpush-subject mailto:ops@example.org</code></pre>
+      <pre class="code-block"><code>sockethub --write-config-webpush-enabled ./sockethub.config.json --webpush-subject mailto:ops@example.org</code></pre>
       <p>
         This adds <code>@sockethub/platform-webpush</code> and fills in missing VAPID keys
         and a scheduling secret under its <code>packageConfig</code> entry.
