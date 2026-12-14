@@ -17,7 +17,7 @@
   {
     "id": "xmpp",
     "name": "XMPP",
-    "description": "Federated messaging, rooms, and presence.",
+    "description": "Chat, rooms, presence, rosters, message history, and read state.",
     "summaryPhrase": "XMPP",
     "keywords": ["xmpp"],
     "direction": "Bidirectional",
@@ -75,9 +75,39 @@
     "icon": "<path d=\"M10 22 l12 -12 h10 v10 l-12 12 z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"26\" cy=\"14\" r=\"2\" fill=\"currentColor\"/>"
   },
   {
+    "id": "article",
+    "name": "Article",
+    "description": "Save the readable text of a public page as Markdown.",
+    "summaryPhrase": "web articles",
+    "keywords": ["article", "markdown", "read later"],
+    "direction": "Fetch",
+    "outboundOnly": false,
+    "state": "Stateless",
+    "auth": "None",
+    "npm": "@sockethub/platform-article",
+    "schema": "/schemas/as2/platform/article/v1/messages.schema.json",
+    "guide": { "label": "Link previews", "href": "/use-cases/link-previews/#save-a-copy" },
+    "icon": "<path d=\"M9 5 H25 L31 11 V35 H9 Z M24 5 V12 H31 M14 18 H26 M14 24 H26 M14 30 H22\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"
+  },
+  {
+    "id": "media",
+    "name": "Media",
+    "description": "Download preview images and favicons for offline use.",
+    "summaryPhrase": "image downloads",
+    "keywords": ["media", "image downloads"],
+    "direction": "Download",
+    "outboundOnly": false,
+    "state": "Stateless",
+    "auth": "None",
+    "npm": "@sockethub/platform-media",
+    "schema": "/schemas/as2/platform/media/v1/messages.schema.json",
+    "guide": { "label": "Link previews", "href": "/use-cases/link-previews/#save-a-copy" },
+    "icon": "<path d=\"M5 8 H35 V32 H5 Z M5 27 L14 18 L21 25 L26 20 L35 29 M26 13 a2 2 0 1 0 0.01 0\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"
+  },
+  {
     "id": "caldav",
     "name": "CalDAV",
-    "description": "Calendars, events, tasks, and published ICS feeds.",
+    "description": "Sync calendars, edit events and tasks, or read published ICS feeds.",
     "summaryPhrase": "CalDAV calendars",
     "keywords": ["caldav", "ics"],
     "direction": "Read / Write",
@@ -92,7 +122,7 @@
   {
     "id": "carddav",
     "name": "CardDAV",
-    "description": "Contacts and address books on any CardDAV server.",
+    "description": "Search, edit, and sync contacts in CardDAV address books.",
     "summaryPhrase": "CardDAV contacts",
     "keywords": ["carddav"],
     "direction": "Read / Write",
@@ -103,6 +133,21 @@
     "schema": "/schemas/as2/platform/carddav/v1/messages.schema.json",
     "guide": null,
     "icon": "<rect x=\"9\" y=\"8\" width=\"22\" height=\"24\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M6 14 H9 M6 20 H9 M6 26 H9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"17\" r=\"3.5\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M14 27 c0 -3.5 2.7 -5.5 6 -5.5 s6 2 6 5.5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "id": "webpush",
+    "name": "Web Push",
+    "description": "Send encrypted notifications now or schedule them for later. Requires server setup.",
+    "summaryPhrase": "Web Push",
+    "keywords": ["web push", "notifications", "vapid"],
+    "direction": "Outbound only",
+    "outboundOnly": true,
+    "state": "Stateless",
+    "auth": "Server VAPID keys",
+    "npm": "@sockethub/platform-webpush",
+    "schema": "/schemas/as2/platform/webpush/v1/messages.schema.json",
+    "guide": { "label": "Setup", "href": "/get-started/#webpush" },
+    "icon": "<path d=\"M8 28 H32 L29 23 V16 A9 9 0 0 0 11 16 V23 Z M16 31 Q20 38 24 31 M20 4 V7\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"
   },
   {
     "id": "messenger",

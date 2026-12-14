@@ -28,7 +28,7 @@ URL and use the returned fields in your own interface.
 
 ## Fetch a page's title, description, and image
 
-[Start Sockethub locally](/get-started/) and install `@sockethub/client` and
+[Start Sockethub locally](/get-started/) and install `@sockethub/client@next` and
 `socket.io-client` in your JavaScript app. This example uses the 5.0 beta API.
 It prints the fields you can use to build a card:
 
@@ -56,6 +56,37 @@ Replace `actor.id` with the shared URL. The response's `object` contains the
 page metadata; images are an array, and some pages have none. See the
 [metadata API reference](https://github.com/sockethub/sockethub/blob/master/packages/platform-metadata/README.md)
 for the response fields. For deployment, use your own Sockethub URL over HTTPS.
+
+<h2 id="save-a-copy">Save the article and its preview image</h2>
+
+For a reading list, reuse the connected client above. The [Article platform](/platforms/#article)
+returns Markdown without images. To save a preview image separately, pass its
+URL from `page.image?.[0]?.url` to [Media](/platforms/#media). This example
+uses the site's favicon instead so you can run it even without a preview.
+
+```js
+const actor = { id: 'https://sockethub.org/news/release-500-beta/', type: 'website' };
+
+sc.socket.emit('message', {
+  '@context': sc.contextFor('article'),
+  type: 'fetch',
+  actor
+}, result => {
+  if (result?.error) return console.error(result.error);
+  console.log(result.object.title, result.object.content);
+});
+
+sc.socket.emit('message', {
+  '@context': sc.contextFor('media'),
+  type: 'download',
+  actor,
+  object: { type: 'image', url: '/favicon.ico' }
+}, result => {
+  if (result?.error) return console.error(result.error);
+  const { mediaType, data } = result.object;
+  console.log(mediaType, atob(data).length);
+});
+```
 
 ## Build a card that still works when metadata is missing
 

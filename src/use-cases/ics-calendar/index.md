@@ -29,7 +29,7 @@ it, refresh it, and update the displayed events when the publisher changes them.
 
 ## Read events from a published calendar link
 
-[Run Sockethub locally](/get-started/) and install `@sockethub/client` and
+[Run Sockethub locally](/get-started/) and install `@sockethub/client@next` and
 `socket.io-client` in your JavaScript app. This example uses the 5.0 beta API.
 Replace the example feed URL with your published calendar's HTTPS URL:
 
@@ -103,7 +103,8 @@ Redis and provide storage, refresh scheduling, and the display.
 ### Can I edit events through the subscription link?
 
 No. These results are read-only. Editing an account's calendar uses the separate
-authenticated CalDAV actions, where supported by the server.
+[authenticated CalDAV actions](/platforms/#caldav), including incremental sync
+where supported by the server.
 
 ### Does Sockethub keep checking the calendar for changes?
 

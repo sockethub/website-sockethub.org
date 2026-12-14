@@ -6,11 +6,11 @@
     <img src="/res/img/sockethub-logo.dark.svg" alt="Sockethub" class="hero-logo theme-only-dark"  width="352" height="112">
     <p class="hero-eyebrow">Protocol gateway for the web</p>
     <h1 class="hero-title">
-      Chat, email, feeds, calendars, contacts, and link previews through one API.
+      Chat, email, feeds, calendars, contacts, and Web Push through one API.
     </h1>
     <p class="hero-subtitle">
-      Sockethub lets browser apps talk to IRC, XMPP, email, RSS/Atom feeds, CalDAV calendars, CardDAV contacts,
-      Messenger, Instagram, WhatsApp and more, all through a single <strong><a href="https://www.w3.org/TR/activitystreams-core/">ActivityStreams 2.0</a></strong> message format.
+      Connect to IRC, XMPP, and messaging APIs, sync calendars and contacts, or
+      save link previews, articles, and images. Sockethub gives browser apps a single <strong><a href="https://www.w3.org/TR/activitystreams-core/">ActivityStreams 2.0</a></strong> message format.
     </p>
 
     <div class="hero-actions">
@@ -98,11 +98,11 @@
   <div class="container fanout__container">
     <header class="section-header">
       <p class="section-header__eyebrow">How messages flow</p>
-      <h2 id="fanout-title" class="section-header__title">One envelope, ten protocols</h2>
+      <h2 id="fanout-title" class="section-header__title">One envelope, {{site.platforms.length}} platforms</h2>
     </header>
 
     <svg class="fanout__diagram" viewBox="0 -24 840 472" role="img"
-         aria-label="A browser application sends an ActivityStreams 2.0 message to Sockethub, which routes it to IRC, XMPP, email, RSS/Atom feeds, Metadata, CalDAV, CardDAV, Messenger, Instagram, or WhatsApp; the platform fills in a response and Sockethub carries it back to the browser.">
+         aria-label="A browser application sends an ActivityStreams 2.0 message to Sockethub, which routes it to IRC, XMPP, email, RSS/Atom feeds, Metadata, Article, Media, CalDAV, CardDAV, Messenger, Instagram, WhatsApp, or Web Push. The platform fills in a response and Sockethub carries it back to the browser.">
       <!-- Inline gradient matching the sockethub logo: sun → signal → ember. -->
       <defs>
         <linearGradient id="emberGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -115,17 +115,20 @@
       <!-- Connection lines -->
       <g class="fanout__lines">
         <path class="fanout__line" d="M180,224 L204,224"/>
-        <path class="fanout__line" d="M316,224 C360,224 375,48 430,48"/>
-        <path class="fanout__line" d="M316,224 C360,224 375,136 430,136"/>
-        <path class="fanout__line" d="M316,224 L430,224"/>
-        <path class="fanout__line" d="M316,224 C360,224 375,312 430,312"/>
-        <path class="fanout__line" d="M316,224 C360,224 375,400 430,400"/>
-        <path class="fanout__line" d="M316,224 L410,224 L410,0 L646,0 L646,400"/>
-        <path class="fanout__line" d="M646,48 L660,48"/>
-        <path class="fanout__line" d="M646,136 L660,136"/>
-        <path class="fanout__line" d="M646,224 L660,224"/>
-        <path class="fanout__line" d="M646,312 L660,312"/>
-        <path class="fanout__line" d="M646,400 L660,400"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,32 430,32"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,96 430,96"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,160 430,160"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,224 430,224"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,288 430,288"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,352 430,352"/>
+        <path class="fanout__line" d="M316,224 C360,224 375,416 430,416"/>
+        <path class="fanout__line" d="M316,224 L410,224 L410,0 L646,0 L646,384"/>
+        <path class="fanout__line" d="M646,64 L660,64"/>
+        <path class="fanout__line" d="M646,128 L660,128"/>
+        <path class="fanout__line" d="M646,192 L660,192"/>
+        <path class="fanout__line" d="M646,256 L660,256"/>
+        <path class="fanout__line" d="M646,320 L660,320"/>
+        <path class="fanout__line" d="M646,384 L660,384"/>
       </g>
 
       <!-- Client node -->
@@ -139,55 +142,70 @@
       </g>
 
       <!-- Platform chips -->
-      <g class="fanout__chip" transform="translate(430,16)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">IRC</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Chat &amp; channels</text>
+      <g class="fanout__chip" transform="translate(430,5)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">IRC</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Chat &amp; channels</text>
       </g>
-      <g class="fanout__chip" transform="translate(430,104)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">XMPP</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Messaging &amp; presence</text>
+      <g class="fanout__chip" transform="translate(430,69)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">XMPP</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Messaging &amp; presence</text>
       </g>
-      <g class="fanout__chip" transform="translate(430,192)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">Email</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">IMAP &amp; SMTP</text>
+      <g class="fanout__chip" transform="translate(430,133)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Email</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">IMAP &amp; SMTP</text>
       </g>
-      <g class="fanout__chip" transform="translate(430,280)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">RSS / Atom</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Feed fetching</text>
+      <g class="fanout__chip" transform="translate(430,197)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">RSS / Atom</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Feed fetching</text>
       </g>
-      <g class="fanout__chip" transform="translate(430,368)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">Metadata</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Link previews</text>
+      <g class="fanout__chip" transform="translate(430,261)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Metadata</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Link previews</text>
       </g>
-      <g class="fanout__chip" transform="translate(660,16)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">CalDAV</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Calendars &amp; tasks</text>
+      <g class="fanout__chip" transform="translate(430,325)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Article</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Readable Markdown</text>
       </g>
-      <g class="fanout__chip" transform="translate(660,104)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">CardDAV</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Contacts &amp; address books</text>
+      <g class="fanout__chip" transform="translate(430,389)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Media</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Image downloads</text>
       </g>
-      <g class="fanout__chip" transform="translate(660,192)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">Messenger</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Facebook Page messages</text>
+      <g class="fanout__chip" transform="translate(660,37)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">CalDAV</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Calendars &amp; tasks</text>
       </g>
-      <g class="fanout__chip" transform="translate(660,280)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">Instagram</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Direct messages</text>
+      <g class="fanout__chip" transform="translate(660,101)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">CardDAV</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Contacts &amp; address books</text>
       </g>
-      <g class="fanout__chip" transform="translate(660,368)">
-        <rect width="170" height="64" rx="10"/>
-        <text x="85" y="27" class="fanout__chip-name" text-anchor="middle">WhatsApp</text>
-        <text x="85" y="46" class="fanout__chip-desc" text-anchor="middle">Business messages</text>
+      <g class="fanout__chip" transform="translate(660,165)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Messenger</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Facebook Page messages</text>
+      </g>
+      <g class="fanout__chip" transform="translate(660,229)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Instagram</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Direct messages</text>
+      </g>
+      <g class="fanout__chip" transform="translate(660,293)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">WhatsApp</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Business messages</text>
+      </g>
+      <g class="fanout__chip" transform="translate(660,357)">
+        <rect width="170" height="54" rx="10"/>
+        <text x="85" y="23" class="fanout__chip-name" text-anchor="middle">Web Push</text>
+        <text x="85" y="41" class="fanout__chip-desc" text-anchor="middle">Notifications</text>
       </g>
 
       <!-- Envelopes (animated — CSS drives motion). Each one travels
@@ -245,6 +263,21 @@
         <path class="fanout-envelope__payload" d="M-8,-2 H8 M-8,3 H4"/>
       </g>
 
+      <g class="fanout-envelope fanout-envelope--article" aria-hidden="true">
+        <rect x="-13" y="-8" width="26" height="16" rx="2.5"/>
+        <path class="fanout-envelope__flap" d="M-13,-8 L0,3 L13,-8"/>
+        <path class="fanout-envelope__payload" d="M-8,-2 H8 M-8,3 H4"/>
+      </g>
+      <g class="fanout-envelope fanout-envelope--media" aria-hidden="true">
+        <rect x="-13" y="-8" width="26" height="16" rx="2.5"/>
+        <path class="fanout-envelope__flap" d="M-13,-8 L0,3 L13,-8"/>
+        <path class="fanout-envelope__payload" d="M-8,-2 H8 M-8,3 H4"/>
+      </g>
+      <g class="fanout-envelope fanout-envelope--webpush" aria-hidden="true">
+        <rect x="-13" y="-8" width="26" height="16" rx="2.5"/>
+        <path class="fanout-envelope__flap" d="M-13,-8 L0,3 L13,-8"/>
+        <path class="fanout-envelope__payload" d="M-8,-2 H8 M-8,3 H4"/>
+      </g>
       <g class="fanout__node-labels" pointer-events="none" aria-hidden="true">
         <text x="100" y="220" text-anchor="middle" class="fanout__node-label">Your browser app</text>
         <text x="100" y="242" text-anchor="middle" class="fanout__node-sublabel">one JSON API</text>
@@ -265,7 +298,7 @@
       <p class="section-header__eyebrow">Built-in adapters</p>
       <h2 class="section-header__title">Supported platforms</h2>
       <p class="section-header__lede">
-        Sockethub ships with these protocols today. Add your own by implementing the
+        The CLI loads all of these except <a href="/get-started/#webpush">Web Push</a> by default. Add your own by implementing the
         <a href="https://github.com/sockethub/sockethub/blob/master/docs/platform-development.md">platform interface</a>.
       </p>
     </header>
@@ -309,11 +342,11 @@
           </li>
           <li>
             <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
-            <span>Fetches cross-origin RSS/Atom feeds, link metadata, and published ICS calendars without CORS blockers.</span>
+            <span>Fetches RSS/Atom feeds, link previews, article text, images, and published ICS calendars across origins.</span>
           </li>
           <li>
             <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
-            <span>Translates every protocol into one validated ActivityStreams 2.0 JSON envelope over Socket.IO.</span>
+            <span>Delivers encrypted Web Push notifications immediately or on a schedule, even when the app is closed.</span>
           </li>
           <li>
             <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
@@ -355,7 +388,8 @@
         <h2 id="code-peek-title" class="code-peek__title">Same shape across protocols</h2>
         <p>
           Every request and response uses one JSON-LD envelope. Switch protocols
-          below to see how only <code>@context</code> and the payload change.
+          below to compare requests and sample replies. Responses show selected fields.
+          For chat, mail, and calendars, follow the <a href="/platforms/">platform setup steps</a> first.
         </p>
       </div>
       <a href="/how-it-works/#envelope" class="button is-light">Read the full model</a>
@@ -430,6 +464,7 @@
     {
       <span class="tok-key">"type"</span>:   <span class="tok-str">"post"</span>,
       <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"friend@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+      <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
       <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"subject"</span>: <span class="tok-str">"Hello"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"See you Friday."</span> }
     }
   ],
