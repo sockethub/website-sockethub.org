@@ -27,7 +27,7 @@
 
   <title>Add IRC and XMPP chat to your web app — Sockethub</title>
   <meta name="description" content="Build a community chat page or custom messaging client that connects to existing IRC channels and XMPP contacts.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, article, markdown, read later, media, image downloads, caldav, ics, carddav, web push, notifications, vapid, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Add IRC and XMPP chat to your web app — Sockethub">
@@ -172,8 +172,8 @@ After those steps succeed, this request sends a message to that channel:</p>
 <pre><code class="hljs language-js">sc.<span class="hljs-property">socket</span>.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;message&#x27;</span>, {
   <span class="hljs-string">&#x27;@context&#x27;</span>: sc.<span class="hljs-title function_">contextFor</span>(<span class="hljs-string">&#x27;irc&#x27;</span>),
   <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;send&#x27;</span>,
-  <span class="hljs-attr">actor</span>: { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;alice@irc.libera.chat&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;person&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;alice&#x27;</span> },
-  <span class="hljs-attr">target</span>: { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;#sockethub@irc.libera.chat&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;room&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;#sockethub&#x27;</span> },
+  actor,
+  <span class="hljs-attr">target</span>: room,
   <span class="hljs-attr">object</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-attr">content</span>: <span class="hljs-string">&#x27;Hello from the community website!&#x27;</span> }
 }, <span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> {
   <span class="hljs-keyword">if</span> (result?.<span class="hljs-property">error</span>) {
@@ -183,10 +183,16 @@ After those steps succeed, this request sends a message to that channel:</p>
   <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Message sent:&#x27;</span>, result);
 });
 </code></pre>
-<p>Here, <code>sc</code> is the connected client from the setup example. The actor must match
+<p>Reuse <code>sc</code>, <code>actor</code>, and <code>room</code> from the setup example. The actor must match
 the account you connected, and the target must match the channel you joined.
 Listen for incoming <code>message</code> events to update your conversation view. The
 <a href="/platforms/">IRC and XMPP examples</a> cover credentials, rooms, and direct messages.</p>
+<h2 id="restore-an-xmpp-conversation">Restore an XMPP conversation</h2>
+<p>After connecting, <a href="/platforms/#xmpp">request the roster and archived messages</a>
+from the XMPP server. Match replies to the history request with <code>queryId</code> and
+deduplicate live and archived messages using their stanza IDs. If the server
+supports XEP-0490, synchronize the last displayed message across devices.
+After a reconnect, send presence again and rejoin rooms.</p>
 <h2 id="decide-what-your-chat-app-owns">Decide what your chat app owns</h2>
 <p>You need to build the message list, compose box, account controls, and error
 states. Decide how to store conversation history and how people sign back in

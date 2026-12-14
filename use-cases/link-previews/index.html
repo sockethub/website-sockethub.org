@@ -27,7 +27,7 @@
 
   <title>Show link previews in your chat or bookmark app — Sockethub</title>
   <meta name="description" content="Turn pasted URLs into preview cards with a title, description, and image. Fetch page metadata with Sockethub and handle missing previews.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, article, markdown, read later, media, image downloads, caldav, ics, carddav, web push, notifications, vapid, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Show link previews in your chat or bookmark app — Sockethub">
@@ -163,7 +163,7 @@ policy, so this usually happens on a server.</p>
 <p>Sockethub&#39;s metadata support handles fetching and extraction. You send it a
 URL and use the returned fields in your own interface.</p>
 <h2 id="fetch-a-pages-title-description-and-image">Fetch a page&#39;s title, description, and image</h2>
-<p><a href="/get-started/">Start Sockethub locally</a> and install <code>@sockethub/client</code> and
+<p><a href="/get-started/">Start Sockethub locally</a> and install <code>@sockethub/client@next</code> and
 <code>socket.io-client</code> in your JavaScript app. This example uses the 5.0 beta API.
 It prints the fields you can use to build a card:</p>
 <pre><code class="hljs language-js"><span class="hljs-keyword">import</span> <span class="hljs-title class_">SockethubClient</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@sockethub/client&#x27;</span>;
@@ -188,6 +188,34 @@ sc.<span class="hljs-property">socket</span>.<span class="hljs-title function_">
 page metadata; images are an array, and some pages have none. See the
 <a href="https://github.com/sockethub/sockethub/blob/master/packages/platform-metadata/README.md">metadata API reference</a>
 for the response fields. For deployment, use your own Sockethub URL over HTTPS.</p>
+<h2 id="save-a-copy">Save the article and its preview image</h2>
+
+<p>For a reading list, reuse the connected client above. The <a href="/platforms/#article">Article platform</a>
+returns Markdown without images. To save a preview image separately, pass its
+URL from <code>page.image?.[0]?.url</code> to <a href="/platforms/#media">Media</a>. This example
+uses the site&#39;s favicon instead so you can run it even without a preview.</p>
+<pre><code class="hljs language-js"><span class="hljs-keyword">const</span> actor = { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;https://sockethub.org/news/release-500-beta/&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;website&#x27;</span> };
+
+sc.<span class="hljs-property">socket</span>.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;message&#x27;</span>, {
+  <span class="hljs-string">&#x27;@context&#x27;</span>: sc.<span class="hljs-title function_">contextFor</span>(<span class="hljs-string">&#x27;article&#x27;</span>),
+  <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;fetch&#x27;</span>,
+  actor
+}, <span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> {
+  <span class="hljs-keyword">if</span> (result?.<span class="hljs-property">error</span>) <span class="hljs-keyword">return</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(result.<span class="hljs-property">error</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">object</span>.<span class="hljs-property">title</span>, result.<span class="hljs-property">object</span>.<span class="hljs-property">content</span>);
+});
+
+sc.<span class="hljs-property">socket</span>.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;message&#x27;</span>, {
+  <span class="hljs-string">&#x27;@context&#x27;</span>: sc.<span class="hljs-title function_">contextFor</span>(<span class="hljs-string">&#x27;media&#x27;</span>),
+  <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;download&#x27;</span>,
+  actor,
+  <span class="hljs-attr">object</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;image&#x27;</span>, <span class="hljs-attr">url</span>: <span class="hljs-string">&#x27;/favicon.ico&#x27;</span> }
+}, <span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> {
+  <span class="hljs-keyword">if</span> (result?.<span class="hljs-property">error</span>) <span class="hljs-keyword">return</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(result.<span class="hljs-property">error</span>);
+  <span class="hljs-keyword">const</span> { mediaType, data } = result.<span class="hljs-property">object</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(mediaType, <span class="hljs-title function_">atob</span>(data).<span class="hljs-property">length</span>);
+});
+</code></pre>
 <h2 id="build-a-card-that-still-works-when-metadata-is-missing">Build a card that still works when metadata is missing</h2>
 <p>Keep the original link visible while fetching. Add the title and description
 as text, and an image only when one is available. Treat publisher-provided

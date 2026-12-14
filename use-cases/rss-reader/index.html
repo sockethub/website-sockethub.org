@@ -27,7 +27,7 @@
 
   <title>Build a web-based RSS reader — Sockethub</title>
   <meta name="description" content="Fetch RSS and Atom feeds from a JavaScript app, handle publishers without CORS support, and get parsed entries for your reader.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, article, markdown, read later, media, image downloads, caldav, ics, carddav, web push, notifications, vapid, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Build a web-based RSS reader — Sockethub">
@@ -159,7 +159,7 @@ and parser in your own backend, or use Sockethub&#39;s feeds support to request
 RSS and Atom feeds and get their entries as JSON.</p>
 <h2 id="fetch-an-rss-or-atom-feed-from-javascript">Fetch an RSS or Atom feed from JavaScript</h2>
 <p>Start a local Sockethub instance using the <a href="/get-started/">installation guide</a>.
-For a JavaScript app with a bundler, install <code>@sockethub/client</code> and
+For a JavaScript app with a bundler, install <code>@sockethub/client@next</code> and
 <code>socket.io-client</code>. This example uses the 5.0 beta API advertised on this site.</p>
 <pre><code class="hljs language-js"><span class="hljs-keyword">import</span> <span class="hljs-title class_">SockethubClient</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@sockethub/client&#x27;</span>;
 

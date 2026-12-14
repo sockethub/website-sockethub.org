@@ -27,7 +27,7 @@
 
   <title>Show upcoming events from an ICS calendar — Sockethub</title>
   <meta name="description" content="Read an ICS or webcal calendar link with Sockethub and use its events in a community website or personal dashboard.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, article, markdown, read later, media, image downloads, caldav, ics, carddav, web push, notifications, vapid, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Show upcoming events from an ICS calendar — Sockethub">
@@ -163,7 +163,7 @@ It is generally a read-only view of the publisher&#39;s calendar.</p>
 <p>Saving that URL is only part of a subscription. Your app also needs to remember
 it, refresh it, and update the displayed events when the publisher changes them.</p>
 <h2 id="read-events-from-a-published-calendar-link">Read events from a published calendar link</h2>
-<p><a href="/get-started/">Run Sockethub locally</a> and install <code>@sockethub/client</code> and
+<p><a href="/get-started/">Run Sockethub locally</a> and install <code>@sockethub/client@next</code> and
 <code>socket.io-client</code> in your JavaScript app. This example uses the 5.0 beta API.
 Replace the example feed URL with your published calendar&#39;s HTTPS URL:</p>
 <pre><code class="hljs language-js"><span class="hljs-keyword">import</span> <span class="hljs-title class_">SockethubClient</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@sockethub/client&#x27;</span>;
@@ -223,7 +223,8 @@ Redis and provide storage, refresh scheduling, and the display.</p>
 <h2 id="ics-calendar-questions">ICS calendar questions</h2>
 <h3 id="can-i-edit-events-through-the-subscription-link">Can I edit events through the subscription link?</h3>
 <p>No. These results are read-only. Editing an account&#39;s calendar uses the separate
-authenticated CalDAV actions, where supported by the server.</p>
+<a href="/platforms/#caldav">authenticated CalDAV actions</a>, including incremental sync
+where supported by the server.</p>
 <h3 id="does-sockethub-keep-checking-the-calendar-for-changes">Does Sockethub keep checking the calendar for changes?</h3>
 <p>Each <code>read</code> request fetches it once. Your app schedules subsequent reads and
 stores the subscription.</p>
