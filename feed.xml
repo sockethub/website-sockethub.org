@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Sockethub]]></title><description><![CDATA[Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.]]></description><link>https://sockethub.org</link><generator>metalsmith-feed</generator><lastBuildDate>Mon, 09 Nov 2026 18:00:55 GMT</lastBuildDate><atom:link href="https://sockethub.org/feed.xml" rel="self" type="application/rss+xml"/><author><![CDATA[Nick Jennings]]></author><item><title><![CDATA[Sockethub 5.0.0-beta.4 fixes WhatsApp numbers and metadata images]]></title><description><![CDATA[<p>Sockethub <a href="https://github.com/sockethub/sockethub/releases/tag/v5.0.0-beta.4">5.0.0-beta.4</a>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Sockethub]]></title><description><![CDATA[Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, RSS/Atom feeds, link metadata, CalDAV calendars, CardDAV contacts, Messenger, Instagram, and WhatsApp through one ActivityStreams 2.0 API.]]></description><link>https://sockethub.org</link><generator>metalsmith-feed</generator><lastBuildDate>Mon, 14 Dec 2026 15:01:48 GMT</lastBuildDate><atom:link href="https://sockethub.org/feed.xml" rel="self" type="application/rss+xml"/><author><![CDATA[Nick Jennings]]></author><item><title><![CDATA[Sockethub 5.0.0-beta.4 fixes WhatsApp numbers and metadata images]]></title><description><![CDATA[<p>Sockethub <a href="https://github.com/sockethub/sockethub/releases/tag/v5.0.0-beta.4">5.0.0-beta.4</a>
 is available on the <code>next</code> release channel:</p>
-<pre><code>npm install -g sockethub@next
+<pre><code class="hljs language-bash">npm install -g <span class="hljs-string">&quot;sockethub@next&quot;</span>
 </code></pre>
 <p>The container image is available at <code>ghcr.io/sockethub/sockethub:next</code>.</p>
 <p>This release fixes WhatsApp recipient numbers that omit the leading plus sign,
@@ -10,7 +10,7 @@ metadata previews. See the
 ]]></description><guid isPermaLink="false">Sockethub 5.0.0-beta.4 fixes WhatsApp numbers and metadata images</guid><dc:creator><![CDATA[Nick Jennings]]></dc:creator><pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate></item><item><title><![CDATA[Sockethub 5.0.0-beta.3 adds WhatsApp]]></title><description><![CDATA[<p>Sockethub <a href="https://github.com/sockethub/sockethub/releases/tag/v5.0.0-beta.3">5.0.0-beta.3</a>
 adds a WhatsApp platform for sending text messages through Meta&#39;s WhatsApp
 Business Cloud API:</p>
-<pre><code>npm install -g sockethub@next
+<pre><code class="hljs language-bash">npm install -g <span class="hljs-string">&quot;sockethub@next&quot;</span>
 </code></pre>
 <p>The container image is available at <code>ghcr.io/sockethub/sockethub:next</code>.</p>
 <h2 id="whatsapp-business-messages">WhatsApp Business messages</h2>
@@ -31,7 +31,7 @@ has the release details.</p>
 ]]></description><guid isPermaLink="false">Sockethub 5.0.0-beta.3 adds WhatsApp</guid><dc:creator><![CDATA[Nick Jennings]]></dc:creator><pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate></item><item><title><![CDATA[Sockethub 5.0.0-beta.2 adds email, Messenger, and Instagram]]></title><description><![CDATA[<p>Sockethub
 <a href="https://github.com/sockethub/sockethub/releases/tag/v5.0.0-beta.2">5.0.0-beta.2</a>
 is out, and it brings three new platforms:</p>
-<pre><code>npm install -g sockethub@next
+<pre><code class="hljs language-bash">npm install -g <span class="hljs-string">&quot;sockethub@next&quot;</span>
 </code></pre>
 <p>The container image follows at <code>ghcr.io/sockethub/sockethub:next</code>.</p>
 <h2 id="email">Email</h2>
@@ -80,7 +80,7 @@ has every fix. The documentation on this site tracks beta.2:
 ]]></description><guid isPermaLink="false">Sockethub 5.0.0-beta.2 adds email, Messenger, and Instagram</guid><dc:creator><![CDATA[Nick Jennings]]></dc:creator><pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate></item><item><title><![CDATA[Sockethub 5.0.0 enters beta]]></title><description><![CDATA[<p>Sockethub 5.0.0 has left alpha. The first beta,
 <a href="https://github.com/sockethub/sockethub/releases/tag/v5.0.0-beta.0">5.0.0-beta.0</a>,
 is available now:</p>
-<pre><code>npm install -g sockethub@next
+<pre><code class="hljs language-bash">npm install -g <span class="hljs-string">&quot;sockethub@next&quot;</span>
 </code></pre>
 <p>Prereleases now publish under the <code>next</code> tag, for npm and for the container
 image at <code>ghcr.io/sockethub/sockethub:next</code>. The old <code>@alpha</code> tag stays at the
@@ -138,22 +138,22 @@ citizen. Every outgoing and incoming message carries a canonical three-element
 vocabulary, and the specific platform vocabulary in play.</p>
 <h2 id="what-changed">What changed</h2>
 <p>Before:</p>
-<pre><code class="language-json">{
-  &quot;context&quot;: &quot;irc&quot;,
-  &quot;type&quot;: &quot;send&quot;,
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;context&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;irc&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;send&quot;</span><span class="hljs-punctuation">,</span>
   ...
-}
+<span class="hljs-punctuation">}</span>
 </code></pre>
 <p>After:</p>
-<pre><code class="language-json">{
-  &quot;@context&quot;: [
-    &quot;https://www.w3.org/ns/activitystreams&quot;,
-    &quot;https://sockethub.org/ns/context/v1.jsonld&quot;,
-    &quot;https://sockethub.org/ns/context/platform/irc/v1.jsonld&quot;
-  ],
-  &quot;type&quot;: &quot;send&quot;,
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;@context&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;https://www.w3.org/ns/activitystreams&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;https://sockethub.org/ns/context/v1.jsonld&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;https://sockethub.org/ns/context/platform/irc/v1.jsonld&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;send&quot;</span><span class="hljs-punctuation">,</span>
   ...
-}
+<span class="hljs-punctuation">}</span>
 </code></pre>
 <p>The server now routes by resolving the platform context URL in that array, not
 by matching a bespoke <code>context</code> string. That unlocks four things:</p>
@@ -174,18 +174,18 @@ canonical arrays without hardcoding URLs.</li>
 <p>Waits for the schema registry to finish loading. Messages sent before readiness
 are queued and flushed afterward; anything emitted after <code>ready()</code> is
 validated immediately on the client.</p>
-<pre><code class="language-javascript">const sc = new SockethubClient(socket);
-await sc.ready();
+<pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> sc = <span class="hljs-keyword">new</span> <span class="hljs-title class_">SockethubClient</span>(socket);
+<span class="hljs-keyword">await</span> sc.<span class="hljs-title function_">ready</span>();
 </code></pre>
 <h3 id="sccontextforplatform"><code>sc.contextFor(platform)</code></h3>
 <p>Builds the canonical three-element array from server metadata. Use it instead
 of hardcoding URLs:</p>
-<pre><code class="language-javascript">sc.socket.emit(&#39;message&#39;, {
-  &#39;@context&#39;: sc.contextFor(&#39;irc&#39;),
-  type: &#39;send&#39;,
-  actor:  { id: &#39;alice@irc.libera.chat&#39;, type: &#39;person&#39;, name: &#39;alice&#39; },
-  target: { id: &#39;#sockethub@irc.libera.chat&#39;, type: &#39;room&#39;, name: &#39;#sockethub&#39; },
-  object: { type: &#39;message&#39;, content: &#39;hello&#39; }
+<pre><code class="hljs language-javascript">sc.<span class="hljs-property">socket</span>.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;message&#x27;</span>, {
+  <span class="hljs-string">&#x27;@context&#x27;</span>: sc.<span class="hljs-title function_">contextFor</span>(<span class="hljs-string">&#x27;irc&#x27;</span>),
+  <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;send&#x27;</span>,
+  <span class="hljs-attr">actor</span>:  { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;alice@irc.libera.chat&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;person&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;alice&#x27;</span> },
+  <span class="hljs-attr">target</span>: { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;#sockethub@irc.libera.chat&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;room&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;#sockethub&#x27;</span> },
+  <span class="hljs-attr">object</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-attr">content</span>: <span class="hljs-string">&#x27;hello&#x27;</span> }
 });
 </code></pre>
 <p><code>contextFor()</code> is preferred over hand-writing the array because it derives URLs

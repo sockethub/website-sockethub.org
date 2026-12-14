@@ -1,0 +1,167 @@
+{
+  "required": [
+    "type",
+    "actor",
+    "target",
+    "object"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "send",
+        "schedule"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "type": {
+          "enum": [
+            "website",
+            "service"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "maxLength": 2048
+        },
+        "type": {
+          "const": "service"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "send"
+        },
+        "object": {
+          "type": "object",
+          "required": [
+            "type",
+            "content"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "push"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5464,
+              "pattern": "^[A-Za-z0-9+/_-]+={0,2}$"
+            },
+            "ttl": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2419200
+            },
+            "urgency": {
+              "enum": [
+                "very-low",
+                "low",
+                "normal",
+                "high"
+              ]
+            },
+            "topic": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,32}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "schedule"
+        },
+        "object": {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "schedule"
+            },
+            "items": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "deliverAt",
+                  "content"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "deliverAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5464,
+                    "pattern": "^[A-Za-z0-9+/_-]+={0,2}$"
+                  },
+                  "ttl": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2419200
+                  },
+                  "urgency": {
+                    "enum": [
+                      "very-low",
+                      "low",
+                      "normal",
+                      "high"
+                    ]
+                  },
+                  "topic": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

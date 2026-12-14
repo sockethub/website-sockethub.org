@@ -26,20 +26,20 @@
   </script>
 
   <title>Frequently asked questions — Sockethub</title>
-  <meta name="description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, messenger, instagram, rss, atom, caldav, carddav, messaging, federated web, open source">
+  <meta name="description" content="Answers to common questions about hosting Sockethub, credential security, Redis, server-side clients, Meta outbound limits, and upgrading to 5.0.">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Frequently asked questions — Sockethub">
   <meta property="og:site_name" content="Sockethub">
-  <meta property="og:description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
+  <meta property="og:description" content="Answers to common questions about hosting Sockethub, credential security, Redis, server-side clients, Meta outbound limits, and upgrading to 5.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sockethub.org/faq/">
   <meta property="og:image" content="https://sockethub.org/res/img/og/sockethub.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Frequently asked questions — Sockethub">
-  <meta name="twitter:description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
+  <meta name="twitter:description" content="Answers to common questions about hosting Sockethub, credential security, Redis, server-side clients, Meta outbound limits, and upgrading to 5.0.">
   <meta name="twitter:image" content="https://sockethub.org/res/img/og/sockethub.png">
 
   <link rel="canonical" href="https://sockethub.org/faq/">
@@ -71,11 +71,12 @@
   </script>
 </head>
 <body>
-<div class="release-banner" data-banner="next-5.0.0-beta.7" role="region" aria-label="Release channel notice">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="release-banner" data-banner="next-5.0.0-beta.8" role="region" aria-label="Release channel notice">
   <div class="release-banner__inner">
     <span class="release-banner__tag">Beta</span>
     <p class="release-banner__text">
-      Sockethub <strong>5.0.0-beta.7</strong> is the current active-use release.
+      Sockethub <strong>5.0.0-beta.8</strong> is the current active-use release.
       <a href="https://github.com/sockethub/sockethub/releases" target="_blank" rel="noopener">See the changelog</a>.
     </p>
     <button type="button" class="release-banner__close" aria-label="Dismiss release notice">
@@ -104,35 +105,56 @@
 </script>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">
+    <a class="site-header__brand" href="/" >
       <img src="/res/img/sockethub-icon.svg" alt="" width="28" height="28">
       <span class="site-header__brand-text">Sockethub</span>
     </a>
-    <nav class="site-header__nav" aria-label="Primary">
-      <a href="/" >Home</a>
+    <button type="button" class="site-header__toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      <svg class="site-header__toggle-icon site-header__toggle-icon--menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="site-header__toggle-icon site-header__toggle-icon--close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav id="primary-nav" class="site-header__nav" aria-label="Primary">
       <a href="/get-started/" >Get started</a>
       <a href="/how-it-works/" >How it works</a>
       <a href="/platforms/" >Platforms</a>
       <a href="/use-cases/" >Use cases</a>
-      <a href="/faq/" aria-current="page">FAQ</a>
       <a href="/news/" >News</a>
       <a href="/about/" >About</a>
+      <a class="site-header__github" href="https://github.com/sockethub/sockethub" target="_blank" rel="noopener" aria-label="Sockethub on GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
+        </svg>
+        <span class="site-header__github-label">GitHub</span>
+      </a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="container" style="padding-block: var(--space-2xl);">
-  <article class="prose" style="margin-inline: auto;">
-    <h1 id="frequently-asked-questions">Frequently asked questions</h1>
-<h2 id="what-is-sockethub">What is Sockethub?</h2>
+<article class="doc-page">
+  <header class="page-intro">
+    <div class="container">
+        <p class="page-intro__eyebrow">Answers</p>
+      <h1 class="page-intro__title">Frequently asked questions</h1>
+      <p class="page-intro__lede">Straight answers on hosting, security, protocol boundaries, and upgrading to Sockethub 5.0.</p>
+    </div>
+  </header>
+
+  <section class="doc-body">
+    <div class="container">
+      <div class="prose">
+        <h2 id="what-is-sockethub">What is Sockethub?</h2>
 <p>Sockethub is an open-source protocol gateway that lets web applications talk to
 multiple services through an ActivityStreams 2.0 API. It runs as a server
 between your app and those services.</p>
 <h2 id="which-protocols-and-services-does-sockethub-support">Which protocols and services does Sockethub support?</h2>
 <p>Sockethub supports IRC and XMPP chat, email over IMAP and SMTP, RSS and Atom
 feeds, CalDAV calendars and tasks, CardDAV contacts, metadata extraction for
-link previews, and outgoing Messenger and Instagram messages. You can also
+link previews, and outgoing Messenger, Instagram, and WhatsApp messages. You can also
 build custom platforms. See the <a href="/platforms/">platforms guide</a> for details.</p>
 <h2 id="how-does-sockethub-compare-with-using-each-protocols-client-directly">How does Sockethub compare with using each protocol&#39;s client directly?</h2>
 <p>A direct client talks to one service using that protocol&#39;s own library and
@@ -140,10 +162,46 @@ connection requirements. Sockethub runs the protocol connections on a gateway
 and gives your app a shared message format and API. This is useful for browser
 apps and apps combining services, but adds a server and Redis to operate and
 still requires credentials and protocol-specific configuration.</p>
+<h2 id="is-sockethub-a-hosted-service-or-do-i-self-host-it">Is Sockethub a hosted service or do I self-host it?</h2>
+<p>You self-host it. There is no public multi-tenant <code>sockethub.org</code> gateway for
+production apps. Run your own instance alongside your application (or on a
+personal server for your own apps) so you control network egress, allowed
+origins, and enabled platforms.</p>
+<h2 id="how-are-credentials-stored-and-protected">How are credentials stored and protected?</h2>
+<p>When a client connects, Sockethub generates an ephemeral per-session encryption
+key. Credentials submitted for that session are encrypted with that key in
+Redis; reconnects get a fresh key and Sockethub attempts to delete the old
+credential records on disconnect. Separately, BullMQ job payloads are encrypted
+with a server-instance key before enqueueing in Redis as temporary queue
+storage; Sockethub does not maintain a user database, long-term secret vault,
+or persistent message archive.</p>
+<h2 id="why-does-sockethub-require-redis">Why does Sockethub require Redis?</h2>
+<p>Redis backs BullMQ, which queues jobs and events between the Socket.IO gateway
+and the isolated per-platform worker processes, and holds encrypted per-session
+credentials for the lifetime of a connection. Keeping workers out-of-process
+means a stuck IRC reconnect or malformed feed cannot crash the gateway or stall
+other protocols.</p>
+<h2 id="can-i-use-sockethub-from-nodejs-or-server-side-code-not-just-browsers">Can I use Sockethub from Node.js or server-side code, not just browsers?</h2>
+<p>Yes. <code>@sockethub/client</code> speaks standard Socket.IO and works in Node.js, Bun,
+or browser runtimes. Browser apps are the primary motivator because browsers
+cannot open raw TCP sockets or bypass CORS, but bots, scripts, and backend
+services can use the same client and envelope format.</p>
+<h2 id="why-are-messenger-instagram-and-whatsapp-outbound-only">Why are Messenger, Instagram, and WhatsApp outbound-only?</h2>
+<p>Meta delivers incoming messages by posting webhooks to a public HTTPS endpoint
+verified for your Meta developer app, which is tightly coupled to your app&#39;s
+own routing, verification tokens, and message store. Sockethub stays focused on
+stateless outbound text replies over Meta&#39;s Graph / Cloud APIs and leaves
+webhook hosting and OAuth token management in your app.</p>
+<h2 id="how-do-i-upgrade-from-sockethub-4x-to-50">How do I upgrade from Sockethub 4.x to 5.0?</h2>
+<p>Sockethub 5.0 is a major release: the old <code>context: &quot;irc&quot;</code> string field is
+replaced by the canonical three-element JSON-LD <code>@context</code> array, <code>@sockethub/client</code>
+uses <code>SockethubClient.connect(baseUrl)</code> with service discovery, and the runtime
+moves to Node.js 20.19+ / Bun with BullMQ. Review the <a href="/news/release-500-beta/">beta release notes</a>,
+<a href="/get-started/#schemas">schemas &amp; error handling</a>, and <a href="/get-started/">Get started</a> guide before migrating.</p>
 <h2 id="how-do-i-self-host-sockethub">How do I self-host Sockethub?</h2>
-<p>Run Sockethub with Redis using npm, Docker Compose, or the source checkout.
-The <a href="/get-started/">get-started guide</a> covers the prerequisites, commands, and
-a client example.</p>
+<p>Run Sockethub with Redis using npm, Docker Compose, or a source checkout.
+The <a href="/get-started/">get-started guide</a> covers the prerequisites, commands,
+a client example, and <a href="/get-started/#deployment">production deployment &amp; configuration</a>.</p>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,7 +215,7 @@ a client example.</p>
     {
       "@type": "Question",
       "name": "Which protocols and services does Sockethub support?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sockethub supports IRC and XMPP chat, email over IMAP and SMTP, RSS and Atom feeds, CalDAV calendars and tasks, CardDAV contacts, metadata extraction for link previews, and outgoing Messenger and Instagram messages. You can also build custom platforms." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Sockethub supports IRC and XMPP chat, email over IMAP and SMTP, RSS and Atom feeds, CalDAV calendars and tasks, CardDAV contacts, metadata extraction for link previews, and outgoing Messenger, Instagram, and WhatsApp messages. You can also build custom platforms." }
     },
     {
       "@type": "Question",
@@ -166,15 +224,57 @@ a client example.</p>
     },
     {
       "@type": "Question",
+      "name": "Is Sockethub a hosted service or do I self-host it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You self-host it. There is no public multi-tenant sockethub.org gateway for production apps. Run your own instance alongside your application so you control network egress, allowed origins, and enabled platforms." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are credentials stored and protected?",
+      "acceptedAnswer": { "@type": "Answer", "text": "When a client connects, Sockethub generates an ephemeral per-session encryption key. Credentials submitted for that session are encrypted with that key in Redis; reconnects get a fresh key and Sockethub attempts to delete the old credential records on disconnect. Separately, BullMQ job payloads are encrypted with a server-instance key in Redis as temporary queue storage." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Sockethub require Redis?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Redis backs BullMQ, which queues jobs and events between the Socket.IO gateway and the isolated per-platform worker processes, and holds encrypted per-session credentials for the lifetime of a connection." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Sockethub from Node.js or server-side code, not just browsers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. @sockethub/client speaks standard Socket.IO and works in Node.js, Bun, or browser runtimes." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are Messenger, Instagram, and WhatsApp outbound-only?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Meta delivers incoming messages by posting webhooks to a public HTTPS endpoint verified for your Meta developer app. Sockethub focuses on stateless outbound text replies over Meta's APIs and leaves webhook hosting and OAuth token management in your app." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I upgrade from Sockethub 4.x to 5.0?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sockethub 5.0 replaces the old context string with the canonical three-element JSON-LD @context array, uses SockethubClient.connect(baseUrl) with service discovery, and runs on Node.js 20.19+ or Bun with BullMQ." }
+    },
+    {
+      "@type": "Question",
       "name": "How do I self-host Sockethub?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Run Sockethub with Redis using npm, Docker Compose, or the source checkout. The get-started guide covers the prerequisites, commands, and a client example." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Run Sockethub with Redis using npm, Docker Compose, or a source checkout. The get-started guide covers the prerequisites, commands, and a client example." }
     }
   ]
 }
 </script>
 
-  </article>
-</section>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-outro">
+    <div class="container">
+      <p class="page-outro__text">
+        Still have a question?
+        <a class="button is-light" href="https://github.com/sockethub/sockethub/issues">Ask on GitHub</a>
+        <a class="button is-primary" href="/get-started/">Get started</a>
+      </p>
+    </div>
+  </section>
+</article>
 
 </main>
 <footer class="site-footer">
@@ -185,13 +285,22 @@ a client example.</p>
         <a href="https://silverbucket.net" target="_blank" rel="noopener">Nick Jennings</a>.
       </p>
       <p>Released under the <a href="https://github.com/sockethub/sockethub/blob/master/LICENSE">GNU Lesser General Public License 3.0</a>.</p>
+      <p class="site-footer__links">
+        <a href="/get-started/">Get started</a>
+        <span aria-hidden="true">·</span>
+        <a href="/platforms/">Platforms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/faq/">FAQ</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about/">About</a>
+      </p>
     </div>
 
     <div class="site-footer__sponsor">
       <span class="site-footer__sponsor-label">Sponsored by</span>
       <a href="https://nlnet.nl" target="_blank" rel="noopener">
         <img class="theme-only-light" src="/res/img/nlnet-logo.svg"      alt="NLnet Foundation" width="160" height="48">
-        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt=""                 width="160" height="48" aria-hidden="true">
+        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt="NLnet Foundation" width="160" height="48">
       </a>
     </div>
 
@@ -288,6 +397,104 @@ a client example.</p>
     });
 
     paint(storedChoice());
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.querySelector(".site-header__toggle");
+    var nav = document.getElementById("primary-nav");
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("is-open", open);
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.documentElement.classList.add("nav-ready");
+  })();
+</script>
+<script>
+  (function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var live = document.createElement("span");
+    live.className = "visually-hidden";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+
+    function announce(msg) {
+      live.textContent = "";
+      setTimeout(function () { live.textContent = msg; }, 20);
+    }
+
+    function makeButton(getText, label) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", label);
+      var timer;
+      btn.addEventListener("click", function () {
+        var text = getText();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          announce("Copied to clipboard");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        }).catch(function () {
+          clearTimeout(timer);
+          btn.classList.remove("is-copied");
+          btn.textContent = "Failed";
+          announce("Copy to clipboard failed");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+          }, 1800);
+        });
+      });
+      return btn;
+    }
+
+    var install = document.querySelector(".hero-install");
+    var installCmd = install && install.querySelector(".hero-install__cmd");
+    if (install && installCmd) {
+      install.appendChild(makeButton(function () { return installCmd.textContent.trim(); }, "Copy install command"));
+    }
+
+    var btc = document.querySelector(".support-option--btc");
+    var btcAddr = btc && btc.querySelector(".support-option__target");
+    if (btc && btcAddr) {
+      btc.appendChild(makeButton(function () { return btcAddr.textContent.trim(); }, "Copy Bitcoin address"));
+    }
+
+    document.querySelectorAll("main pre").forEach(function (pre) {
+      var code = pre.querySelector("code");
+      var getText = function () { return (code ? code.textContent : pre.textContent).trim(); };
+      var pane = pre.closest(".protocol-switcher__pane");
+      if (pane) {
+        var header = pane.querySelector(".protocol-switcher__pane-label");
+        if (header) {
+          header.appendChild(makeButton(getText, "Copy JSON snippet"));
+          return;
+        }
+      }
+      var frame = document.createElement("div");
+      frame.className = "code-frame";
+      pre.parentNode.insertBefore(frame, pre);
+      frame.appendChild(pre);
+      frame.appendChild(makeButton(getText, "Copy code snippet"));
+    });
   })();
 </script>
 </body>
