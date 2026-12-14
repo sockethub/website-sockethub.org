@@ -26,20 +26,20 @@
   </script>
 
   <title>Sockethub — a protocol gateway for the web</title>
-  <meta name="description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, messenger, instagram, rss, atom, caldav, carddav, messaging, federated web, open source">
+  <meta name="description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, RSS/Atom feeds, link metadata, CalDAV calendars, CardDAV contacts, Messenger, Instagram, and WhatsApp through one ActivityStreams 2.0 API.">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Sockethub — a protocol gateway for the web">
   <meta property="og:site_name" content="Sockethub">
-  <meta property="og:description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
+  <meta property="og:description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, RSS/Atom feeds, link metadata, CalDAV calendars, CardDAV contacts, Messenger, Instagram, and WhatsApp through one ActivityStreams 2.0 API.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sockethub.org/">
   <meta property="og:image" content="https://sockethub.org/res/img/og/sockethub.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sockethub — a protocol gateway for the web">
-  <meta name="twitter:description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
+  <meta name="twitter:description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, RSS/Atom feeds, link metadata, CalDAV calendars, CardDAV contacts, Messenger, Instagram, and WhatsApp through one ActivityStreams 2.0 API.">
   <meta name="twitter:image" content="https://sockethub.org/res/img/og/sockethub.png">
 
   <link rel="canonical" href="https://sockethub.org/">
@@ -49,7 +49,7 @@
     "@type": "SoftwareSourceCode",
     "name": "Sockethub",
     "url": "https://sockethub.org/",
-    "description": "Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.",
+    "description": "Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, RSS/Atom feeds, link metadata, CalDAV calendars, CardDAV contacts, Messenger, Instagram, and WhatsApp through one ActivityStreams 2.0 API.",
     "codeRepository": "https://github.com/sockethub/sockethub",
     "license": "https://github.com/sockethub/sockethub/blob/master/LICENSE",
     "programmingLanguage": ["TypeScript", "JavaScript"],
@@ -88,11 +88,12 @@
   </script>
 </head>
 <body>
-<div class="release-banner" data-banner="next-5.0.0-beta.7" role="region" aria-label="Release channel notice">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="release-banner" data-banner="next-5.0.0-beta.8" role="region" aria-label="Release channel notice">
   <div class="release-banner__inner">
     <span class="release-banner__tag">Beta</span>
     <p class="release-banner__text">
-      Sockethub <strong>5.0.0-beta.7</strong> is the current active-use release.
+      Sockethub <strong>5.0.0-beta.8</strong> is the current active-use release.
       <a href="https://github.com/sockethub/sockethub/releases" target="_blank" rel="noopener">See the changelog</a>.
     </p>
     <button type="button" class="release-banner__close" aria-label="Dismiss release notice">
@@ -121,19 +122,31 @@
 </script>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">
+    <a class="site-header__brand" href="/" aria-current="page">
       <img src="/res/img/sockethub-icon.svg" alt="" width="28" height="28">
       <span class="site-header__brand-text">Sockethub</span>
     </a>
-    <nav class="site-header__nav" aria-label="Primary">
-      <a href="/" aria-current="page">Home</a>
+    <button type="button" class="site-header__toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      <svg class="site-header__toggle-icon site-header__toggle-icon--menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="site-header__toggle-icon site-header__toggle-icon--close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav id="primary-nav" class="site-header__nav" aria-label="Primary">
       <a href="/get-started/" >Get started</a>
       <a href="/how-it-works/" >How it works</a>
       <a href="/platforms/" >Platforms</a>
       <a href="/use-cases/" >Use cases</a>
-      <a href="/faq/" >FAQ</a>
       <a href="/news/" >News</a>
       <a href="/about/" >About</a>
+      <a class="site-header__github" href="https://github.com/sockethub/sockethub" target="_blank" rel="noopener" aria-label="Sockethub on GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
+        </svg>
+        <span class="site-header__github-label">GitHub</span>
+      </a>
     </nav>
   </div>
 </header>
@@ -141,7 +154,8 @@
 
 <section class="hero">
   <div class="container hero-content">
-    <img src="/res/img/sockethub-logo.svg" alt="Sockethub" class="hero-logo" width="352" height="112">
+    <img src="/res/img/sockethub-logo.svg"      alt="Sockethub" class="hero-logo theme-only-light" width="352" height="112">
+    <img src="/res/img/sockethub-logo.dark.svg" alt="Sockethub" class="hero-logo theme-only-dark"  width="352" height="112">
     <p class="hero-eyebrow">Protocol gateway for the web</p>
     <h1 class="hero-title">
       Chat, email, feeds, calendars, contacts, and link previews through one API.
@@ -152,39 +166,94 @@
     </p>
 
     <div class="hero-actions">
-      <a class="button is-primary is-large" href="https://github.com/sockethub/sockethub" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
-        </svg>
-        View on GitHub
-      </a>
-      <a class="button is-light is-large" href="/about">How it works</a>
+      <a class="button is-primary is-large" href="/get-started/">Get started</a>
+      <a class="button is-light is-large" href="/how-it-works/">How it works</a>
     </div>
 
     <div class="hero-install" aria-label="Install Sockethub">
       <span class="hero-install__prompt" aria-hidden="true">$</span>
       <code class="hero-install__cmd">npm install -g sockethub@next</code>
-      <span class="hero-install__version">v5.0.0-beta.7</span>
+      <span class="hero-install__version">v5.0.0-beta.8</span>
     </div>
   </div>
 </section>
 
-<section class="container prose" style="padding-block: var(--space-xl);" aria-labelledby="use-cases-title">
-  <h2 id="use-cases-title">What are you building?</h2>
-  <p><a href="/use-cases/web-chat/">Add IRC and XMPP chat to your web app</a> so people can join existing channels and conversations.</p>
-  <p><a href="/use-cases/rss-reader/">Build a web-based RSS reader</a> that fetches feeds even when publishers don't allow browser requests.</p>
-  <p><a href="/use-cases/link-previews/">Show link previews in your chat or bookmark app</a> with a title, description, and image for shared URLs.</p>
-  <p><a href="/use-cases/ics-calendar/">Show upcoming events from an ICS calendar</a> on a community website or personal dashboard.</p>
+<section class="use-cases-preview" aria-labelledby="use-cases-title">
+  <div class="container">
+    <header class="section-header section-header--row">
+      <div>
+        <p class="section-header__eyebrow">Practical guides</p>
+        <h2 id="use-cases-title" class="section-header__title">What are you building?</h2>
+      </div>
+      <a href="/use-cases/" class="section-header__link">All use cases →</a>
+    </header>
+
+    <div class="use-case-cards">
+      <a class="use-case-card" href="/use-cases/web-chat/">
+        <div class="use-case-card__top">
+          <span class="use-case-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 6h16v10h-6l-4 4v-4H4V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="use-case-card__chip">IRC · XMPP</span>
+        </div>
+        <h3 class="use-case-card__title">Add IRC and XMPP chat to your web app</h3>
+        <p class="use-case-card__desc">Let people join existing channels and message contacts from a UI you control.</p>
+      </a>
+
+      <a class="use-case-card" href="/use-cases/rss-reader/">
+        <div class="use-case-card__top">
+          <span class="use-case-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="5.5" cy="18.5" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="use-case-card__chip">RSS / Atom</span>
+        </div>
+        <h3 class="use-case-card__title">Build a web-based RSS reader</h3>
+        <p class="use-case-card__desc">Fetch and parse feeds even when publishers block cross-origin browser requests.</p>
+      </a>
+
+      <a class="use-case-card" href="/use-cases/link-previews/">
+        <div class="use-case-card__top">
+          <span class="use-case-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M10 14l-2 2a3 3 0 0 1-4.2-4.2l3-3a3 3 0 0 1 4.2 0M14 10l2-2a3 3 0 0 1 4.2 4.2l-3 3a3 3 0 0 1-4.2 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="use-case-card__chip">Metadata</span>
+        </div>
+        <h3 class="use-case-card__title">Show link previews in chat or bookmarks</h3>
+        <p class="use-case-card__desc">Extract titles, descriptions, images, and schema.org events from shared URLs.</p>
+      </a>
+
+      <a class="use-case-card" href="/use-cases/ics-calendar/">
+        <div class="use-case-card__top">
+          <span class="use-case-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="use-case-card__chip">CalDAV · ICS</span>
+        </div>
+        <h3 class="use-case-card__title">Show upcoming events from an ICS calendar</h3>
+        <p class="use-case-card__desc">Read a published <code>.ics</code> or <code>webcal://</code> subscription onto a website or dashboard.</p>
+      </a>
+    </div>
+  </div>
 </section>
 
 <section class="fanout" aria-labelledby="fanout-title">
   <div class="container fanout__container">
     <header class="section-header">
-      <p class="section-header__eyebrow">Fan out</p>
-      <h2 id="fanout-title" class="section-header__title">One message, every protocol</h2>
+      <p class="section-header__eyebrow">How messages flow</p>
+      <h2 id="fanout-title" class="section-header__title">One envelope, ten protocols</h2>
     </header>
 
-    <svg class="fanout__diagram" viewBox="0 0 840 448" role="img"
+    <svg class="fanout__diagram" viewBox="0 -24 840 472" role="img"
          aria-label="A browser application sends an ActivityStreams 2.0 message to Sockethub, which routes it to IRC, XMPP, email, RSS/Atom feeds, Metadata, CalDAV, CardDAV, Messenger, Instagram, or WhatsApp; the platform fills in a response and Sockethub carries it back to the browser.">
       <!-- Inline gradient matching the sockethub logo: sun → signal → ember. -->
       <defs>
@@ -342,27 +411,10 @@
   </div>
 </section>
 
-<section class="intro">
-  <div class="container">
-    <div class="intro__prose prose">
-      <p>Sockethub is a <strong>protocol gateway for the web</strong>. It lets browser apps talk to
-protocols and services that JavaScript can&#39;t reach on its own — IRC, XMPP,
-email over IMAP and SMTP, RSS/Atom, link-metadata services, CalDAV calendars,
-CardDAV contacts, and Meta&#39;s Messenger, Instagram, and WhatsApp messaging APIs — using one
-standard message format:
-<a href="https://www.w3.org/TR/activitystreams-core/">ActivityStreams 2.0</a>.</p>
-<p>By holding the long-lived connections, credentials, and protocol-specific
-logic on the server, Sockethub gives browser apps a single, consistent
-JSON API for reaching networks the web usually walls off.</p>
-
-    </div>
-  </div>
-</section>
-
 <section class="platforms">
   <div class="container">
     <header class="section-header">
-      <p class="section-header__eyebrow">Platforms</p>
+      <p class="section-header__eyebrow">Built-in adapters</p>
       <h2 class="section-header__title">Supported platforms</h2>
       <p class="section-header__lede">
         Sockethub ships with these protocols today. Add your own by implementing the
@@ -371,208 +423,437 @@ JSON API for reaching networks the web usually walls off.</p>
     </header>
 
     <div class="platforms__grid">
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="18" r="14" stroke="currentColor" stroke-width="2"/>
-            <text x="20" y="25" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">#</text>
-          </svg>
+      <a class="platform-card" href="/platforms/#irc">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="18" r="14" stroke="currentColor" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">#</text>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">IRC</h3>
+          <span class="platform-card__badge">Bidirectional</span>
         </div>
-        <h3 class="platform-card__name">IRC</h3>
         <p class="platform-card__desc">Chat and channels on the original open protocol.</p>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M8 10 H32 V26 H24 L20 32 L16 26 H8 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="14" cy="18" r="1.6" fill="currentColor"/>
-            <circle cx="20" cy="18" r="1.6" fill="currentColor"/>
-            <circle cx="26" cy="18" r="1.6" fill="currentColor"/>
-          </svg>
+      </a>
+      <a class="platform-card" href="/platforms/#xmpp">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 10 H32 V26 H24 L20 32 L16 26 H8 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="18" r="1.6" fill="currentColor"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/><circle cx="26" cy="18" r="1.6" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">XMPP</h3>
+          <span class="platform-card__badge">Bidirectional</span>
         </div>
-        <h3 class="platform-card__name">XMPP</h3>
         <p class="platform-card__desc">Federated messaging, rooms, and presence.</p>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <rect x="7" y="11" width="26" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
-            <path d="M7 14 L20 23 L33 14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
+      </a>
+      <a class="platform-card" href="/platforms/#email">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="7" y="11" width="26" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M7 14 L20 23 L33 14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">Email</h3>
+          <span class="platform-card__badge">Read / Send</span>
         </div>
-        <h3 class="platform-card__name">Email</h3>
         <p class="platform-card__desc">Receive over IMAP, send over SMTP. Your mail server stays the store.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M8 14 a18 18 0 0 1 18 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M8 8 a24 24 0 0 1 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="9" cy="31" r="2.2" fill="currentColor"/>
-          </svg>
+      </a>
+      <a class="platform-card" href="/platforms/#feeds">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 14 a18 18 0 0 1 18 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M8 8 a24 24 0 0 1 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="9" cy="31" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">RSS / Atom</h3>
+          <span class="platform-card__badge">Fetch</span>
         </div>
-        <h3 class="platform-card__name">RSS / Atom</h3>
-        <p class="platform-card__desc">Poll, parse, and stream updates from feeds.</p>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M10 22 l12 -12 h10 v10 l-12 12 z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="26" cy="14" r="2" fill="currentColor"/>
-          </svg>
+        <p class="platform-card__desc">Fetch and parse entries from any RSS or Atom feed URL.</p>
+      </a>
+      <a class="platform-card" href="/platforms/#metadata">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M10 22 l12 -12 h10 v10 l-12 12 z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="14" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">Metadata</h3>
+          <span class="platform-card__badge">Fetch</span>
         </div>
-        <h3 class="platform-card__name">Metadata</h3>
-        <p class="platform-card__desc">Link previews and structured-data extraction.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <rect x="8" y="10" width="24" height="22" rx="3" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 17 H32" stroke="currentColor" stroke-width="2"/>
-            <path d="M14 6 V12 M26 6 V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M15 24 l3.5 3.5 L25 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <p class="platform-card__desc">Link previews and structured-data extraction for shared URLs.</p>
+      </a>
+      <a class="platform-card" href="/platforms/#caldav">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="8" y="10" width="24" height="22" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 17 H32" stroke="currentColor" stroke-width="2"/><path d="M14 6 V12 M26 6 V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 24 l3.5 3.5 L25 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">CalDAV</h3>
+          <span class="platform-card__badge">Read / Write</span>
         </div>
-        <h3 class="platform-card__name">CalDAV</h3>
-        <p class="platform-card__desc">Calendars, events, and tasks on any CalDAV server.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <rect x="9" y="8" width="22" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
-            <path d="M6 14 H9 M6 20 H9 M6 26 H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="20" cy="17" r="3.5" stroke="currentColor" stroke-width="2"/>
-            <path d="M14 27 c0 -3.5 2.7 -5.5 6 -5.5 s6 2 6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+        <p class="platform-card__desc">Calendars, events, tasks, and published ICS feeds.</p>
+      </a>
+      <a class="platform-card" href="/platforms/#carddav">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="9" y="8" width="22" height="24" rx="3" stroke="currentColor" stroke-width="2"/><path d="M6 14 H9 M6 20 H9 M6 26 H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="17" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M14 27 c0 -3.5 2.7 -5.5 6 -5.5 s6 2 6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">CardDAV</h3>
+          <span class="platform-card__badge">Read / Write</span>
         </div>
-        <h3 class="platform-card__name">CardDAV</h3>
         <p class="platform-card__desc">Contacts and address books on any CardDAV server.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M20 7 C12 7 6 12.5 6 19.5 C6 23.5 8 27 11 29.2 L11 34 L16 31.2 C17.3 31.6 18.6 31.8 20 31.8 C28 31.8 34 26.3 34 19.5 C34 12.5 28 7 20 7 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M12 21 L17.5 15.5 L21.5 19.5 L28 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+      </a>
+      <a class="platform-card" href="/platforms/#messenger">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 7 C12 7 6 12.5 6 19.5 C6 23.5 8 27 11 29.2 L11 34 L16 31.2 C17.3 31.6 18.6 31.8 20 31.8 C28 31.8 34 26.3 34 19.5 C34 12.5 28 7 20 7 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 21 L17.5 15.5 L21.5 19.5 L28 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">Messenger</h3>
+          <span class="platform-card__badge platform-card__badge--outbound">Outbound only</span>
         </div>
-        <h3 class="platform-card__name">Messenger</h3>
-        <p class="platform-card__desc">Send text replies as a Facebook Page through Meta's Messenger API.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <rect x="8" y="8" width="24" height="24" rx="7" stroke="currentColor" stroke-width="2"/>
-            <circle cx="20" cy="20" r="5.5" stroke="currentColor" stroke-width="2"/>
-            <circle cx="27" cy="13" r="1.6" fill="currentColor"/>
-          </svg>
+        <p class="platform-card__desc">Send text replies as a Facebook Page through Meta&#x27;s Messenger API.</p>
+      </a>
+      <a class="platform-card" href="/platforms/#instagram">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="8" y="8" width="24" height="24" rx="7" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="5.5" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="13" r="1.6" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">Instagram</h3>
+          <span class="platform-card__badge platform-card__badge--outbound">Outbound only</span>
         </div>
-        <h3 class="platform-card__name">Instagram</h3>
         <p class="platform-card__desc">Send text replies from an Instagram professional account.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
-
-      <article class="platform-card">
-        <div class="platform-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M20 6 C12.3 6 6 12.1 6 19.6 c0 2.8.9 5.4 2.5 7.5 L7 34 l7.2-1.9 c1.8.9 3.8 1.3 5.8 1.3 7.7 0 14-6.1 14-13.8S27.7 6 20 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M15 13.5 c-.5-.8-1.2-.7-1.7-.2-.8.8-1.3 1.7-1.1 2.8.4 3.6 4.8 8.1 8.4 9.1 1.1.3 2.1-.1 2.9-.8.6-.5.9-1.2.4-1.7l-2.3-1.7c-.5-.3-.9-.2-1.3.3l-.8 1c-1.9-.8-3.4-2.2-4.3-4l.9-.9c.4-.4.5-.8.2-1.3l-1.3-2.6Z" fill="currentColor"/>
-          </svg>
+      </a>
+      <a class="platform-card" href="/platforms/#whatsapp">
+        <div class="platform-card__head">
+          <div class="platform-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 6 C12.3 6 6 12.1 6 19.6 c0 2.8.9 5.4 2.5 7.5 L7 34 l7.2-1.9 c1.8.9 3.8 1.3 5.8 1.3 7.7 0 14-6.1 14-13.8S27.7 6 20 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 13.5 c-.5-.8-1.2-.7-1.7-.2-.8.8-1.3 1.7-1.1 2.8.4 3.6 4.8 8.1 8.4 9.1 1.1.3 2.1-.1 2.9-.8.6-.5.9-1.2.4-1.7l-2.3-1.7c-.5-.3-.9-.2-1.3.3l-.8 1c-1.9-.8-3.4-2.2-4.3-4l.9-.9c.4-.4.5-.8.2-1.3l-1.3-2.6Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="platform-card__name">WhatsApp</h3>
+          <span class="platform-card__badge platform-card__badge--outbound">Outbound only</span>
         </div>
-        <h3 class="platform-card__name">WhatsApp</h3>
         <p class="platform-card__desc">Send text messages from a WhatsApp Business number.</p>
-        <span class="platform-card__badge">New in 5.0</span>
-      </article>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="values">
+<section class="scope" aria-labelledby="scope-title">
   <div class="container">
     <header class="section-header">
-      <p class="section-header__eyebrow">Why Sockethub</p>
-      <h2 class="section-header__title">Why Sockethub</h2>
+      <p class="section-header__eyebrow">Scope &amp; boundaries</p>
+      <h2 id="scope-title" class="section-header__title">What Sockethub does — and doesn't do</h2>
+      <p class="section-header__lede">
+        Sockethub is a focused protocol gateway, not a full messaging backend or database.
+      </p>
     </header>
 
-    <div class="values__grid">
-      <article class="value-card">
-        <div class="value-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M3 9 L12 14 L21 9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3 class="value-card__title">One format, every protocol</h3>
-        <p>ActivityStreams 2.0 JSON in, ActivityStreams 2.0 JSON out. No protocol-specific code in your frontend.</p>
+    <div class="scope__grid">
+      <article class="scope-card scope-card--handles">
+        <h3 class="scope-card__title">What Sockethub handles</h3>
+        <ul class="scope-list">
+          <li>
+            <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
+            <span>Opens raw TCP/TLS sockets and holds long-lived IRC, XMPP, and IMAP sessions on the server.</span>
+          </li>
+          <li>
+            <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
+            <span>Fetches cross-origin RSS/Atom feeds, link metadata, and published ICS calendars without CORS blockers.</span>
+          </li>
+          <li>
+            <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
+            <span>Translates every protocol into one validated ActivityStreams 2.0 JSON envelope over Socket.IO.</span>
+          </li>
+          <li>
+            <span class="scope-list__mark scope-list__mark--yes" aria-hidden="true">✓</span>
+            <span>Encrypts session credentials with a per-session key that disappears when the client disconnects.</span>
+          </li>
+        </ul>
       </article>
 
-      <article class="value-card">
-        <div class="value-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M8 21 H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M12 17 V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="12" cy="11" r="2.4" stroke="currentColor" stroke-width="1.8"/>
-          </svg>
-        </div>
-        <h3 class="value-card__title">Browser-safe, server-side state</h3>
-        <p>Sockethub holds long-lived connections, session credentials, and reconnect logic. Your app stays thin.</p>
-      </article>
-
-      <article class="value-card">
-        <div class="value-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M12 3 V7 M12 17 V21 M3 12 H7 M17 12 H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M5.6 5.6 L8.4 8.4 M15.6 15.6 L18.4 18.4 M5.6 18.4 L8.4 15.6 M15.6 8.4 L18.4 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3 class="value-card__title">Pluggable platforms</h3>
-        <p>Add support for new protocols by implementing a small platform interface. Your frontend never changes.</p>
+      <article class="scope-card scope-card--owns">
+        <h3 class="scope-card__title">What your app still owns</h3>
+        <ul class="scope-list">
+          <li>
+            <span class="scope-list__mark scope-list__mark--no" aria-hidden="true">—</span>
+            <span>Message storage and history — upstream mail, chat, and DAV servers remain the source of truth.</span>
+          </li>
+          <li>
+            <span class="scope-list__mark scope-list__mark--no" aria-hidden="true">—</span>
+            <span>Your UI, OAuth token acquisition, and refresh schedules for feeds or calendar subscriptions.</span>
+          </li>
+          <li>
+            <span class="scope-list__mark scope-list__mark--no" aria-hidden="true">—</span>
+            <span>Cross-network bridging — IRC and XMPP rooms stay separate, and Meta platforms cover outbound replies only.</span>
+          </li>
+          <li>
+            <span class="scope-list__mark scope-list__mark--no" aria-hidden="true">—</span>
+            <span>Operating the gateway — Sockethub runs as a Node/Bun service backed by Redis.</span>
+          </li>
+        </ul>
       </article>
     </div>
   </div>
 </section>
 
-<section class="code-peek">
-  <div class="container code-peek__inner">
-    <div class="code-peek__copy">
-      <p class="section-header__eyebrow"><a href="https://www.w3.org/TR/activitystreams-core/">ActivityStreams 2.0</a></p>
-      <h2 class="code-peek__title">The same envelope for every protocol</h2>
-      <p>
-        Every message is a JSON-LD ActivityStreams 2.0 object. The
-        <code>@context</code> array names the AS2 base, the Sockethub
-        vocabulary, and the specific platform — swap the platform URL and the
-        same call reaches a different network.
-      </p>
-      <a href="/about" class="button is-light">Read the full model</a>
+<section class="code-peek" aria-labelledby="code-peek-title">
+  <div class="container">
+    <div class="code-peek__header">
+      <div class="code-peek__copy">
+        <p class="section-header__eyebrow"><a href="https://www.w3.org/TR/activitystreams-core/">ActivityStreams 2.0</a></p>
+        <h2 id="code-peek-title" class="code-peek__title">Same shape across protocols</h2>
+        <p>
+          Every request and response uses one JSON-LD envelope. Switch protocols
+          below to see how only <code>@context</code> and the payload change.
+        </p>
+      </div>
+      <a href="/how-it-works/#envelope" class="button is-light">Read the full model</a>
     </div>
-<pre class="code-peek__block"><code>{
+
+    <div class="protocol-switcher" data-switcher>
+      <div class="protocol-switcher__tabs" role="tablist" aria-label="Protocol examples">
+        <button type="button" role="tab" id="tab-irc"      aria-controls="panel-irc"      aria-selected="true"  class="protocol-switcher__tab">IRC</button>
+        <button type="button" role="tab" id="tab-email"    aria-controls="panel-email"    aria-selected="false" tabindex="-1" class="protocol-switcher__tab">Email</button>
+        <button type="button" role="tab" id="tab-feeds"    aria-controls="panel-feeds"    aria-selected="false" tabindex="-1" class="protocol-switcher__tab">RSS / Atom</button>
+        <button type="button" role="tab" id="tab-metadata" aria-controls="panel-metadata" aria-selected="false" tabindex="-1" class="protocol-switcher__tab">Metadata</button>
+        <button type="button" role="tab" id="tab-caldav"   aria-controls="panel-caldav"   aria-selected="false" tabindex="-1" class="protocol-switcher__tab">CalDAV</button>
+      </div>
+
+      <!-- IRC -->
+      <div id="panel-irc" role="tabpanel" aria-labelledby="tab-irc" class="protocol-switcher__panel">
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Request · <code>emit('message', …)</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="IRC request"><code>{
   <span class="tok-key">"@context"</span>: [
     <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
     <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
-    <span class="tok-str">"https://sockethub.org/ns/context/platform/xmpp/v1.jsonld"</span>
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/irc/v1.jsonld"</span>
   ],
   <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
-  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@chat.example"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
-  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"bob@chat.example"</span>,   <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
-  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>,
-              <span class="tok-key">"content"</span>: <span class="tok-str">"Hello across protocols!"</span> }
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"#sockethub@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"Hello from the browser!"</span> }
 }</code></pre>
+        </div>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Response · <code>ack</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="IRC response"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/irc/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:   <span class="tok-str">"send"</span>,
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"alice@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"#sockethub@irc.libera.chat"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"room"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"Hello from the browser!"</span> }
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div id="panel-email" role="tabpanel" aria-labelledby="tab-email" class="protocol-switcher__panel" hidden>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Request · <code>emit('message', …)</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="Email request"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/email/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"me@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"folders"</span>: [ <span class="tok-str">"INBOX"</span> ], <span class="tok-key">"limit"</span>: 20 }
+}</code></pre>
+        </div>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Response · <code>ack</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="Email response"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/email/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>: <span class="tok-str">"collection"</span>,
+  <span class="tok-key">"items"</span>: [
+    {
+      <span class="tok-key">"type"</span>:   <span class="tok-str">"post"</span>,
+      <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"friend@example.com"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+      <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"message"</span>, <span class="tok-key">"subject"</span>: <span class="tok-str">"Hello"</span>, <span class="tok-key">"content"</span>: <span class="tok-str">"See you Friday."</span> }
+    }
+  ],
+  <span class="tok-key">"cursors"</span>: { <span class="tok-key">"INBOX"</span>: { <span class="tok-key">"uidValidity"</span>: <span class="tok-str">"1700000001"</span>, <span class="tok-key">"uid"</span>: 4821 } },
+  <span class="tok-key">"hasMore"</span>: false
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- RSS / Atom -->
+      <div id="panel-feeds" role="tabpanel" aria-labelledby="tab-feeds" class="protocol-switcher__panel" hidden>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Request · <code>emit('message', …)</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="RSS / Atom request"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/feeds/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"https://sockethub.org/feed.xml"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"feed"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"limit"</span>: 10 }
+}</code></pre>
+        </div>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Response · <code>ack</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="RSS / Atom response"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/feeds/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:       <span class="tok-str">"collection"</span>,
+  <span class="tok-key">"totalItems"</span>: 1,
+  <span class="tok-key">"items"</span>: [
+    {
+      <span class="tok-key">"type"</span>:  <span class="tok-str">"post"</span>,
+      <span class="tok-key">"actor"</span>: {
+        <span class="tok-key">"id"</span>:   <span class="tok-str">"https://sockethub.org/feed.xml"</span>,
+        <span class="tok-key">"type"</span>: <span class="tok-str">"feed"</span>,
+        <span class="tok-key">"name"</span>: <span class="tok-str">"Sockethub"</span>,
+        <span class="tok-key">"link"</span>: <span class="tok-str">"https://sockethub.org/"</span>
+      },
+      <span class="tok-key">"object"</span>: {
+        <span class="tok-key">"type"</span>:        <span class="tok-str">"note"</span>,
+        <span class="tok-key">"id"</span>:          <span class="tok-str">"https://sockethub.org/news/release-500-beta/"</span>,
+        <span class="tok-key">"title"</span>:       <span class="tok-str">"Sockethub 5.0.0 enters beta"</span>,
+        <span class="tok-key">"content"</span>:     <span class="tok-str">"Sockethub 5.0.0 has left alpha."</span>,
+        <span class="tok-key">"contentType"</span>: <span class="tok-str">"text"</span>,
+        <span class="tok-key">"url"</span>:         <span class="tok-str">"https://sockethub.org/news/release-500-beta/"</span>,
+        <span class="tok-key">"datenum"</span>:     1791763200000
+      }
+    }
+  ]
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Metadata -->
+      <div id="panel-metadata" role="tabpanel" aria-labelledby="tab-metadata" class="protocol-switcher__panel" hidden>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Request · <code>emit('message', …)</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="Metadata request"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/metadata/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:  <span class="tok-str">"fetch"</span>,
+  <span class="tok-key">"actor"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://sockethub.org/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> }
+}</code></pre>
+        </div>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Response · <code>ack</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="Metadata response"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/metadata/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:   <span class="tok-str">"fetch"</span>,
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"https://sockethub.org/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"website"</span> },
+  <span class="tok-key">"object"</span>: {
+    <span class="tok-key">"type"</span>:        <span class="tok-str">"page"</span>,
+    <span class="tok-key">"title"</span>:       <span class="tok-str">"Sockethub — a protocol gateway for the web"</span>,
+    <span class="tok-key">"description"</span>: <span class="tok-str">"Talk to IRC, XMPP, email, feeds, and DAV via AS2.0."</span>,
+    <span class="tok-key">"image"</span>:       [ { <span class="tok-key">"url"</span>: <span class="tok-str">"https://sockethub.org/res/img/og/sockethub.png"</span> } ]
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- CalDAV -->
+      <div id="panel-caldav" role="tabpanel" aria-labelledby="tab-caldav" class="protocol-switcher__panel" hidden>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Request · <code>emit('message', …)</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="CalDAV request"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/caldav/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:   <span class="tok-str">"query"</span>,
+  <span class="tok-key">"actor"</span>:  { <span class="tok-key">"id"</span>: <span class="tok-str">"caldav:alice"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"person"</span> },
+  <span class="tok-key">"target"</span>: { <span class="tok-key">"id"</span>: <span class="tok-str">"https://calendar.example/calendars/alice/personal/"</span>, <span class="tok-key">"type"</span>: <span class="tok-str">"calendar"</span> },
+  <span class="tok-key">"object"</span>: { <span class="tok-key">"type"</span>: <span class="tok-str">"event"</span>, <span class="tok-key">"startTime"</span>: <span class="tok-str">"2026-08-01T00:00:00Z"</span>, <span class="tok-key">"endTime"</span>: <span class="tok-str">"2026-09-01T00:00:00Z"</span> }
+}</code></pre>
+        </div>
+        <div class="protocol-switcher__pane">
+          <div class="protocol-switcher__pane-label">Response · <code>ack</code></div>
+<pre class="code-peek__block" tabindex="0" aria-label="CalDAV response"><code>{
+  <span class="tok-key">"@context"</span>: [
+    <span class="tok-str">"https://www.w3.org/ns/activitystreams"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/v1.jsonld"</span>,
+    <span class="tok-str">"https://sockethub.org/ns/context/platform/caldav/v1.jsonld"</span>
+  ],
+  <span class="tok-key">"type"</span>:       <span class="tok-str">"collection"</span>,
+  <span class="tok-key">"totalItems"</span>: 1,
+  <span class="tok-key">"items"</span>: [
+    {
+      <span class="tok-key">"id"</span>:        <span class="tok-str">"https://calendar.example/calendars/alice/personal/ev-1042.ics"</span>,
+      <span class="tok-key">"type"</span>:      <span class="tok-str">"event"</span>,
+      <span class="tok-key">"uid"</span>:       <span class="tok-str">"ev-1042"</span>,
+      <span class="tok-key">"etag"</span>:      <span class="tok-str">"\"a1b2c3\""</span>,
+      <span class="tok-key">"name"</span>:      <span class="tok-str">"Project planning"</span>,
+      <span class="tok-key">"startTime"</span>: <span class="tok-str">"2026-08-03T15:00:00"</span>,
+      <span class="tok-key">"endTime"</span>:   <span class="tok-str">"2026-08-03T16:00:00"</span>
+    }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-switcher]');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== tab.getAttribute('aria-controls');
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); activate(next, true); }
+      });
+    });
+  })();
+</script>
 
 <section class="news_brief">
   <div class="container">
@@ -588,7 +869,7 @@ JSON API for reaching networks the web usually walls off.</p>
               </time>
               <div class="news-card__body">
                 <h3 class="news-card__title">Sockethub 5.0.0-beta.4 fixes WhatsApp numbers and metadata images</h3>
-                <p class="news-card__excerpt">Sockethub 5.0.0-beta.4 is available on the next release channel: npm install -g sockethub@next The container image is available at ghcr.io/sockethub/sockethub:next . This release…</p>
+                <p class="news-card__excerpt">Sockethub 5.0.0-beta.4 is available on the next release channel: npm install -g &quot;sockethub@next&quot; The container image is available at ghcr.io/sockethub/sockethub:next . This…</p>
                 <p class="news-card__meta">
                   Nick Jennings
                     &nbsp;·&nbsp;
@@ -604,7 +885,7 @@ JSON API for reaching networks the web usually walls off.</p>
               </time>
               <div class="news-card__body">
                 <h3 class="news-card__title">Sockethub 5.0.0-beta.3 adds WhatsApp</h3>
-                <p class="news-card__excerpt">Sockethub 5.0.0-beta.3 adds a WhatsApp platform for sending text messages through Meta&#x27;s WhatsApp Business Cloud API: npm install -g sockethub@next The container image is…</p>
+                <p class="news-card__excerpt">Sockethub 5.0.0-beta.3 adds a WhatsApp platform for sending text messages through Meta&#x27;s WhatsApp Business Cloud API: npm install -g &quot;sockethub@next&quot; The container image is…</p>
                 <p class="news-card__meta">
                   Nick Jennings
                     &nbsp;·&nbsp;
@@ -620,7 +901,7 @@ JSON API for reaching networks the web usually walls off.</p>
               </time>
               <div class="news-card__body">
                 <h3 class="news-card__title">Sockethub 5.0.0-beta.2 adds email, Messenger, and Instagram</h3>
-                <p class="news-card__excerpt">Sockethub 5.0.0-beta.2 is out, and it brings three new platforms: npm install -g sockethub@next The container image follows at ghcr.io/sockethub/sockethub:next . Email…</p>
+                <p class="news-card__excerpt">Sockethub 5.0.0-beta.2 is out, and it brings three new platforms: npm install -g &quot;sockethub@next&quot; The container image follows at ghcr.io/sockethub/sockethub:next . Email…</p>
                 <p class="news-card__meta">
                   Nick Jennings
                     &nbsp;·&nbsp;
@@ -676,13 +957,22 @@ JSON API for reaching networks the web usually walls off.</p>
         <a href="https://silverbucket.net" target="_blank" rel="noopener">Nick Jennings</a>.
       </p>
       <p>Released under the <a href="https://github.com/sockethub/sockethub/blob/master/LICENSE">GNU Lesser General Public License 3.0</a>.</p>
+      <p class="site-footer__links">
+        <a href="/get-started/">Get started</a>
+        <span aria-hidden="true">·</span>
+        <a href="/platforms/">Platforms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/faq/">FAQ</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about/">About</a>
+      </p>
     </div>
 
     <div class="site-footer__sponsor">
       <span class="site-footer__sponsor-label">Sponsored by</span>
       <a href="https://nlnet.nl" target="_blank" rel="noopener">
         <img class="theme-only-light" src="/res/img/nlnet-logo.svg"      alt="NLnet Foundation" width="160" height="48">
-        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt=""                 width="160" height="48" aria-hidden="true">
+        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt="NLnet Foundation" width="160" height="48">
       </a>
     </div>
 
@@ -779,6 +1069,104 @@ JSON API for reaching networks the web usually walls off.</p>
     });
 
     paint(storedChoice());
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.querySelector(".site-header__toggle");
+    var nav = document.getElementById("primary-nav");
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("is-open", open);
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.documentElement.classList.add("nav-ready");
+  })();
+</script>
+<script>
+  (function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var live = document.createElement("span");
+    live.className = "visually-hidden";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+
+    function announce(msg) {
+      live.textContent = "";
+      setTimeout(function () { live.textContent = msg; }, 20);
+    }
+
+    function makeButton(getText, label) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", label);
+      var timer;
+      btn.addEventListener("click", function () {
+        var text = getText();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          announce("Copied to clipboard");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        }).catch(function () {
+          clearTimeout(timer);
+          btn.classList.remove("is-copied");
+          btn.textContent = "Failed";
+          announce("Copy to clipboard failed");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+          }, 1800);
+        });
+      });
+      return btn;
+    }
+
+    var install = document.querySelector(".hero-install");
+    var installCmd = install && install.querySelector(".hero-install__cmd");
+    if (install && installCmd) {
+      install.appendChild(makeButton(function () { return installCmd.textContent.trim(); }, "Copy install command"));
+    }
+
+    var btc = document.querySelector(".support-option--btc");
+    var btcAddr = btc && btc.querySelector(".support-option__target");
+    if (btc && btcAddr) {
+      btc.appendChild(makeButton(function () { return btcAddr.textContent.trim(); }, "Copy Bitcoin address"));
+    }
+
+    document.querySelectorAll("main pre").forEach(function (pre) {
+      var code = pre.querySelector("code");
+      var getText = function () { return (code ? code.textContent : pre.textContent).trim(); };
+      var pane = pre.closest(".protocol-switcher__pane");
+      if (pane) {
+        var header = pane.querySelector(".protocol-switcher__pane-label");
+        if (header) {
+          header.appendChild(makeButton(getText, "Copy JSON snippet"));
+          return;
+        }
+      }
+      var frame = document.createElement("div");
+      frame.className = "code-frame";
+      pre.parentNode.insertBefore(frame, pre);
+      frame.appendChild(pre);
+      frame.appendChild(makeButton(getText, "Copy code snippet"));
+    });
   })();
 </script>
 </body>

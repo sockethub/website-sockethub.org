@@ -26,8 +26,8 @@
   </script>
 
   <title>Add IRC and XMPP chat to your web app — Sockethub</title>
-  <meta name="description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, messenger, instagram, rss, atom, caldav, carddav, messaging, federated web, open source">
+  <meta name="description" content="Build a community chat page or custom messaging client that connects to existing IRC channels and XMPP contacts.">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="Add IRC and XMPP chat to your web app — Sockethub">
@@ -71,11 +71,12 @@
   </script>
 </head>
 <body>
-<div class="release-banner" data-banner="next-5.0.0-beta.7" role="region" aria-label="Release channel notice">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="release-banner" data-banner="next-5.0.0-beta.8" role="region" aria-label="Release channel notice">
   <div class="release-banner__inner">
     <span class="release-banner__tag">Beta</span>
     <p class="release-banner__text">
-      Sockethub <strong>5.0.0-beta.7</strong> is the current active-use release.
+      Sockethub <strong>5.0.0-beta.8</strong> is the current active-use release.
       <a href="https://github.com/sockethub/sockethub/releases" target="_blank" rel="noopener">See the changelog</a>.
     </p>
     <button type="button" class="release-banner__close" aria-label="Dismiss release notice">
@@ -104,28 +105,53 @@
 </script>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">
+    <a class="site-header__brand" href="/" >
       <img src="/res/img/sockethub-icon.svg" alt="" width="28" height="28">
       <span class="site-header__brand-text">Sockethub</span>
     </a>
-    <nav class="site-header__nav" aria-label="Primary">
-      <a href="/" >Home</a>
+    <button type="button" class="site-header__toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      <svg class="site-header__toggle-icon site-header__toggle-icon--menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="site-header__toggle-icon site-header__toggle-icon--close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav id="primary-nav" class="site-header__nav" aria-label="Primary">
       <a href="/get-started/" >Get started</a>
       <a href="/how-it-works/" >How it works</a>
       <a href="/platforms/" >Platforms</a>
       <a href="/use-cases/" aria-current="page">Use cases</a>
-      <a href="/faq/" >FAQ</a>
       <a href="/news/" >News</a>
       <a href="/about/" >About</a>
+      <a class="site-header__github" href="https://github.com/sockethub/sockethub" target="_blank" rel="noopener" aria-label="Sockethub on GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
+        </svg>
+        <span class="site-header__github-label">GitHub</span>
+      </a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="container" style="padding-block: var(--space-2xl);">
-  <article class="prose" style="margin-inline: auto;">
-    <h1 id="add-irc-and-xmpp-chat-to-your-web-app">Add IRC and XMPP chat to your web app</h1>
-<p>Your community already talks in an IRC channel. You want people to join that
+<article class="doc-page">
+  <header class="page-intro">
+    <div class="container">
+        <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+          <a href="/use-cases/">Use cases</a>
+          <span aria-hidden="true">/</span>
+          <span>Add IRC and XMPP chat to your web app</span>
+        </nav>
+      <h1 class="page-intro__title">Add IRC and XMPP chat to your web app</h1>
+      <p class="page-intro__lede">Build a community chat page or custom messaging client that connects to existing IRC channels and XMPP contacts.</p>
+    </div>
+  </header>
+
+  <section class="doc-body">
+    <div class="container">
+      <div class="prose">
+        <p>Your community already talks in an IRC channel. You want people to join that
 conversation from your website, using an interface you control. Or you&#39;re
 building a messaging app that needs to work with people&#39;s existing XMPP accounts.</p>
 <p>The work includes more than drawing a message list. Your app needs to log in,
@@ -143,18 +169,18 @@ to one does not copy it into the other.</p>
 <p>First, follow the <a href="/get-started/">client setup example</a> to connect your client,
 store IRC credentials, connect to the IRC server, and join a channel.
 After those steps succeed, this request sends a message to that channel:</p>
-<pre><code class="language-js">sc.socket.emit(&#39;message&#39;, {
-  &#39;@context&#39;: sc.contextFor(&#39;irc&#39;),
-  type: &#39;send&#39;,
-  actor: { id: &#39;alice@irc.libera.chat&#39;, type: &#39;person&#39;, name: &#39;alice&#39; },
-  target: { id: &#39;#sockethub@irc.libera.chat&#39;, type: &#39;room&#39;, name: &#39;#sockethub&#39; },
-  object: { type: &#39;message&#39;, content: &#39;Hello from the community website!&#39; }
-}, result =&gt; {
-  if (result?.error) {
-    console.error(&#39;Message failed:&#39;, result.error);
-    return;
+<pre><code class="hljs language-js">sc.<span class="hljs-property">socket</span>.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;message&#x27;</span>, {
+  <span class="hljs-string">&#x27;@context&#x27;</span>: sc.<span class="hljs-title function_">contextFor</span>(<span class="hljs-string">&#x27;irc&#x27;</span>),
+  <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;send&#x27;</span>,
+  <span class="hljs-attr">actor</span>: { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;alice@irc.libera.chat&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;person&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;alice&#x27;</span> },
+  <span class="hljs-attr">target</span>: { <span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;#sockethub@irc.libera.chat&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;room&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;#sockethub&#x27;</span> },
+  <span class="hljs-attr">object</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-attr">content</span>: <span class="hljs-string">&#x27;Hello from the community website!&#x27;</span> }
+}, <span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> {
+  <span class="hljs-keyword">if</span> (result?.<span class="hljs-property">error</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&#x27;Message failed:&#x27;</span>, result.<span class="hljs-property">error</span>);
+    <span class="hljs-keyword">return</span>;
   }
-  console.log(&#39;Message sent:&#39;, result);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Message sent:&#x27;</span>, result);
 });
 </code></pre>
 <p>Here, <code>sc</code> is the connected client from the setup example. The actor must match
@@ -173,8 +199,20 @@ and are prepared to run Sockethub and Redis.</p>
 <p><a href="/get-started/">Get started</a> with the complete connect, join, and send example
 before adding your own chat UI.</p>
 
-  </article>
-</section>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-outro">
+    <div class="container">
+      <p class="page-outro__text">
+        Explore more guides or dive into the protocol envelopes.
+        <a class="button is-light" href="/use-cases/">All use cases</a>
+        <a class="button is-primary" href="/get-started/">Get started</a>
+      </p>
+    </div>
+  </section>
+</article>
 
 </main>
 <footer class="site-footer">
@@ -185,13 +223,22 @@ before adding your own chat UI.</p>
         <a href="https://silverbucket.net" target="_blank" rel="noopener">Nick Jennings</a>.
       </p>
       <p>Released under the <a href="https://github.com/sockethub/sockethub/blob/master/LICENSE">GNU Lesser General Public License 3.0</a>.</p>
+      <p class="site-footer__links">
+        <a href="/get-started/">Get started</a>
+        <span aria-hidden="true">·</span>
+        <a href="/platforms/">Platforms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/faq/">FAQ</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about/">About</a>
+      </p>
     </div>
 
     <div class="site-footer__sponsor">
       <span class="site-footer__sponsor-label">Sponsored by</span>
       <a href="https://nlnet.nl" target="_blank" rel="noopener">
         <img class="theme-only-light" src="/res/img/nlnet-logo.svg"      alt="NLnet Foundation" width="160" height="48">
-        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt=""                 width="160" height="48" aria-hidden="true">
+        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt="NLnet Foundation" width="160" height="48">
       </a>
     </div>
 
@@ -288,6 +335,104 @@ before adding your own chat UI.</p>
     });
 
     paint(storedChoice());
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.querySelector(".site-header__toggle");
+    var nav = document.getElementById("primary-nav");
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("is-open", open);
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.documentElement.classList.add("nav-ready");
+  })();
+</script>
+<script>
+  (function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var live = document.createElement("span");
+    live.className = "visually-hidden";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+
+    function announce(msg) {
+      live.textContent = "";
+      setTimeout(function () { live.textContent = msg; }, 20);
+    }
+
+    function makeButton(getText, label) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", label);
+      var timer;
+      btn.addEventListener("click", function () {
+        var text = getText();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          announce("Copied to clipboard");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        }).catch(function () {
+          clearTimeout(timer);
+          btn.classList.remove("is-copied");
+          btn.textContent = "Failed";
+          announce("Copy to clipboard failed");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+          }, 1800);
+        });
+      });
+      return btn;
+    }
+
+    var install = document.querySelector(".hero-install");
+    var installCmd = install && install.querySelector(".hero-install__cmd");
+    if (install && installCmd) {
+      install.appendChild(makeButton(function () { return installCmd.textContent.trim(); }, "Copy install command"));
+    }
+
+    var btc = document.querySelector(".support-option--btc");
+    var btcAddr = btc && btc.querySelector(".support-option__target");
+    if (btc && btcAddr) {
+      btc.appendChild(makeButton(function () { return btcAddr.textContent.trim(); }, "Copy Bitcoin address"));
+    }
+
+    document.querySelectorAll("main pre").forEach(function (pre) {
+      var code = pre.querySelector("code");
+      var getText = function () { return (code ? code.textContent : pre.textContent).trim(); };
+      var pane = pre.closest(".protocol-switcher__pane");
+      if (pane) {
+        var header = pane.querySelector(".protocol-switcher__pane-label");
+        if (header) {
+          header.appendChild(makeButton(getText, "Copy JSON snippet"));
+          return;
+        }
+      }
+      var frame = document.createElement("div");
+      frame.className = "code-frame";
+      pre.parentNode.insertBefore(frame, pre);
+      frame.appendChild(pre);
+      frame.appendChild(makeButton(getText, "Copy code snippet"));
+    });
   })();
 </script>
 </body>

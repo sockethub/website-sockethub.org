@@ -1,5 +1,5 @@
 {
-	"$id": "https://sockethub.org/schemas/3.0.0-beta.7/service-descriptor.json",
+	"$id": "https://sockethub.org/schemas/3.0.0-beta.8/service-descriptor.json",
 	"description": "Sockethub service descriptor",
 	"type": "object",
 	"required": [
@@ -51,6 +51,23 @@
 						"type": "integer",
 						"minimum": 0
 					}
+				}
+			}
+		},
+		"webpush": {
+			"type": "object",
+			"required": [
+				"publicKey",
+				"scheduling"
+			],
+			"additionalProperties": true,
+			"properties": {
+				"publicKey": {
+					"type": "string",
+					"minLength": 1
+				},
+				"scheduling": {
+					"type": "boolean"
 				}
 			}
 		}

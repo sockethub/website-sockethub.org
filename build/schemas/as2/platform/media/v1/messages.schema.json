@@ -1,0 +1,32 @@
+{
+  "required": [
+    "type",
+    "object"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "download"
+      ]
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "type",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      }
+    }
+  }
+}

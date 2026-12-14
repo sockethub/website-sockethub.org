@@ -26,8 +26,8 @@
   </script>
 
   <title>How it works — Sockethub</title>
-  <meta name="description" content="Sockethub is a protocol gateway that lets browser apps talk to IRC, XMPP, email, Messenger, Instagram, feeds, link metadata, CalDAV calendars, and CardDAV contacts through one ActivityStreams 2.0 API.">
-  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, messenger, instagram, rss, atom, caldav, carddav, messaging, federated web, open source">
+  <meta name="description" content="From browser tab to protocol channel — the full Sockethub flow, in one envelope.">
+  <meta name="keywords" content="protocol gateway, activitystreams, activitystreams 2.0, irc, xmpp, email, imap, smtp, rss, atom, link previews, open graph, caldav, ics, carddav, messenger, instagram, whatsapp, messaging, federated web, open source">
   <meta name="author" content="Nick Jennings">
 
   <meta property="og:title" content="How it works — Sockethub">
@@ -71,11 +71,12 @@
   </script>
 </head>
 <body>
-<div class="release-banner" data-banner="next-5.0.0-beta.7" role="region" aria-label="Release channel notice">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="release-banner" data-banner="next-5.0.0-beta.8" role="region" aria-label="Release channel notice">
   <div class="release-banner__inner">
     <span class="release-banner__tag">Beta</span>
     <p class="release-banner__text">
-      Sockethub <strong>5.0.0-beta.7</strong> is the current active-use release.
+      Sockethub <strong>5.0.0-beta.8</strong> is the current active-use release.
       <a href="https://github.com/sockethub/sockethub/releases" target="_blank" rel="noopener">See the changelog</a>.
     </p>
     <button type="button" class="release-banner__close" aria-label="Dismiss release notice">
@@ -104,19 +105,31 @@
 </script>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">
+    <a class="site-header__brand" href="/" >
       <img src="/res/img/sockethub-icon.svg" alt="" width="28" height="28">
       <span class="site-header__brand-text">Sockethub</span>
     </a>
-    <nav class="site-header__nav" aria-label="Primary">
-      <a href="/" >Home</a>
+    <button type="button" class="site-header__toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      <svg class="site-header__toggle-icon site-header__toggle-icon--menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="site-header__toggle-icon site-header__toggle-icon--close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav id="primary-nav" class="site-header__nav" aria-label="Primary">
       <a href="/get-started/" >Get started</a>
       <a href="/how-it-works/" aria-current="page">How it works</a>
       <a href="/platforms/" >Platforms</a>
       <a href="/use-cases/" >Use cases</a>
-      <a href="/faq/" >FAQ</a>
       <a href="/news/" >News</a>
       <a href="/about/" >About</a>
+      <a class="site-header__github" href="https://github.com/sockethub/sockethub" target="_blank" rel="noopener" aria-label="Sockethub on GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11C23.5 5.6 18.3.5 12 .5z"/>
+        </svg>
+        <span class="site-header__github-label">GitHub</span>
+      </a>
     </nav>
   </div>
 </header>
@@ -125,8 +138,8 @@
 <article class="doc-page">
   <header class="page-intro">
     <div class="container">
-      <p class="page-intro__eyebrow">How it works</p>
-      <h1 class="page-intro__title">How it works</h1>
+      <p class="page-intro__eyebrow">Architecture</p>
+      <h1 class="page-intro__title">How Sockethub works</h1>
       <p class="page-intro__lede">
         Sockethub is a small set of well-defined parts: an envelope format,
         a gateway, protocol workers, and a queue. This page explains what each
@@ -154,8 +167,8 @@
         </p>
       </div>
       <figure class="step__figure">
-        <svg viewBox="0 0 360 420" class="diagram diagram--wall" role="img"
-             aria-label="A browser tab sends sockets that hit a sandbox wall, with IRC, XMPP, mail, feed, metadata, CalDAV, CardDAV, Messenger, and Instagram servers unreachable on the far side.">
+        <svg viewBox="0 0 360 460" class="diagram diagram--wall" role="img"
+             aria-label="A browser tab sends sockets that hit a sandbox wall, with IRC, XMPP, mail, feed, metadata, CalDAV, CardDAV, Messenger, Instagram, and WhatsApp servers unreachable on the far side.">
           <defs>
             <linearGradient id="wallGradient" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%"   stop-color="#ff9c1f" stop-opacity="0.35"/>
@@ -163,7 +176,7 @@
             </linearGradient>
           </defs>
           <!-- Browser -->
-          <g class="diagram__browser" transform="translate(12,177)">
+          <g class="diagram__browser" transform="translate(12,197)">
             <rect width="110" height="76" rx="8" class="diagram__box"/>
             <rect x="10" y="10" width="90" height="8" rx="2" class="diagram__bar"/>
             <circle cx="16" cy="14" r="2" class="diagram__dot"/>
@@ -174,12 +187,12 @@
           </g>
           <!-- Packets bouncing off the wall -->
           <g class="diagram__packets">
-            <circle cx="160" cy="195" r="4" class="diagram__packet diagram__packet--1"/>
-            <circle cx="160" cy="215" r="4" class="diagram__packet diagram__packet--2"/>
-            <circle cx="160" cy="235" r="4" class="diagram__packet diagram__packet--3"/>
+            <circle cx="160" cy="215" r="4" class="diagram__packet diagram__packet--1"/>
+            <circle cx="160" cy="235" r="4" class="diagram__packet diagram__packet--2"/>
+            <circle cx="160" cy="255" r="4" class="diagram__packet diagram__packet--3"/>
           </g>
           <!-- The sandbox wall -->
-          <rect x="180" y="30" width="10" height="370" class="diagram__wall" fill="url(#wallGradient)"/>
+          <rect x="180" y="30" width="10" height="410" class="diagram__wall" fill="url(#wallGradient)"/>
           <text x="185" y="20" text-anchor="middle" class="diagram__wall-label">sandbox</text>
           <!-- Inaccessible servers -->
           <g class="diagram__servers" transform="translate(210,40)">
@@ -192,6 +205,7 @@
             <g class="diagram__server" transform="translate(0,240)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">CardDAV server</text></g>
             <g class="diagram__server" transform="translate(0,280)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">Messenger API</text></g>
             <g class="diagram__server" transform="translate(0,320)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">Instagram API</text></g>
+            <g class="diagram__server" transform="translate(0,360)"><rect width="130" height="30" rx="6"/><text x="65" y="19" text-anchor="middle">WhatsApp API</text></g>
           </g>
         </svg>
       </figure>
@@ -215,7 +229,8 @@
         <p>
           Swap the platform URL (here <code>irc</code>) for another and the
           same call reaches a different network. The rest of your code stays
-          put.
+          put. See <a href="/get-started/#schemas">schemas &amp; error handling</a>
+          for the hosted JSON schemas and acknowledgement contract.
         </p>
       </div>
       <figure class="step__figure">
@@ -316,8 +331,8 @@
         </p>
       </div>
       <figure class="step__figure">
-        <svg viewBox="0 0 520 598" class="diagram diagram--arch" role="img"
-             aria-label="Browser connects to the Sockethub gateway over Socket.IO; gateway pushes jobs onto a Redis / BullMQ queue, which dispatches to per-platform worker processes for IRC, XMPP, email, feeds, metadata, CalDAV, CardDAV, Messenger, and Instagram.">
+        <svg viewBox="0 0 520 660" class="diagram diagram--arch" role="img"
+             aria-label="Browser connects to the Sockethub gateway over Socket.IO; gateway pushes jobs onto a Redis / BullMQ queue, which dispatches to per-platform worker processes for IRC, XMPP, email, feeds, metadata, CalDAV, CardDAV, Messenger, Instagram, and WhatsApp.">
           <defs>
             <linearGradient id="archHub" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%"   stop-color="#ff9c1f"/>
@@ -327,21 +342,21 @@
           </defs>
 
           <!-- Browser -->
-          <g class="diagram__node" transform="translate(18,269)">
+          <g class="diagram__node" transform="translate(18,300)">
             <rect width="100" height="60" rx="8"/>
             <text x="50" y="28" text-anchor="middle" class="diagram__text">Browser</text>
             <text x="50" y="46" text-anchor="middle" class="diagram__text-sub">Socket.IO</text>
           </g>
 
           <!-- Gateway -->
-          <g class="diagram__node diagram__node--hub" transform="translate(148,259)">
+          <g class="diagram__node diagram__node--hub" transform="translate(148,290)">
             <rect width="120" height="80" rx="12" fill="url(#archHub)" stroke="none"/>
             <text x="60" y="38" text-anchor="middle" class="diagram__text-hub">Sockethub</text>
             <text x="60" y="56" text-anchor="middle" class="diagram__text-hub-sub">gateway</text>
           </g>
 
           <!-- Redis / BullMQ -->
-          <g class="diagram__node" transform="translate(298,269)">
+          <g class="diagram__node" transform="translate(298,300)">
             <rect width="100" height="60" rx="8"/>
             <text x="50" y="28" text-anchor="middle" class="diagram__text">Redis</text>
             <text x="50" y="46" text-anchor="middle" class="diagram__text-sub">BullMQ queue</text>
@@ -358,21 +373,23 @@
             <g class="diagram__worker" transform="translate(0,372)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">CardDAV</text></g>
             <g class="diagram__worker" transform="translate(0,434)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">Messenger</text></g>
             <g class="diagram__worker" transform="translate(0,496)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">Instagram</text></g>
+            <g class="diagram__worker" transform="translate(0,558)"><rect width="92" height="42" rx="6"/><text x="46" y="26" text-anchor="middle">WhatsApp</text></g>
           </g>
 
           <!-- Wires -->
           <g class="diagram__wires">
-            <path d="M118,299 L148,299"/>
-            <path d="M268,299 L298,299"/>
-            <path d="M398,299 Q 414,299 428,51"/>
-            <path d="M398,299 Q 414,299 428,113"/>
-            <path d="M398,299 Q 414,299 428,175"/>
-            <path d="M398,299 Q 414,299 428,237"/>
-            <path d="M398,299 Q 414,299 428,299"/>
-            <path d="M398,299 Q 414,299 428,361"/>
-            <path d="M398,299 Q 414,299 428,423"/>
-            <path d="M398,299 Q 414,299 428,485"/>
-            <path d="M398,299 Q 414,299 428,547"/>
+            <path d="M118,330 L148,330"/>
+            <path d="M268,330 L298,330"/>
+            <path d="M398,330 Q 414,330 428,51"/>
+            <path d="M398,330 Q 414,330 428,113"/>
+            <path d="M398,330 Q 414,330 428,175"/>
+            <path d="M398,330 Q 414,330 428,237"/>
+            <path d="M398,330 Q 414,330 428,299"/>
+            <path d="M398,330 Q 414,330 428,361"/>
+            <path d="M398,330 Q 414,330 428,423"/>
+            <path d="M398,330 Q 414,330 428,485"/>
+            <path d="M398,330 Q 414,330 428,547"/>
+            <path d="M398,330 Q 414,330 428,609"/>
           </g>
         </svg>
       </figure>
@@ -399,24 +416,39 @@
       <figure class="step__figure">
         <ul class="lanes" aria-label="Three isolated session lanes">
           <li class="lane">
-            <span class="lane__key" aria-hidden="true">🔑</span>
+            <span class="lane__key" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="8" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 12h9M18 12v3M21 12v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
             <div>
               <strong>session A</strong>
-              <small>own key · own creds · own workers</small>
+              <small>own key · own creds · isolated session</small>
             </div>
           </li>
           <li class="lane">
-            <span class="lane__key" aria-hidden="true">🔑</span>
+            <span class="lane__key" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="8" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 12h9M18 12v3M21 12v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
             <div>
               <strong>session B</strong>
-              <small>own key · own creds · own workers</small>
+              <small>own key · own creds · isolated session</small>
             </div>
           </li>
           <li class="lane">
-            <span class="lane__key" aria-hidden="true">🔑</span>
+            <span class="lane__key" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="8" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 12h9M18 12v3M21 12v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
             <div>
               <strong>session C</strong>
-              <small>own key · own creds · own workers</small>
+              <small>own key · own creds · isolated session</small>
             </div>
           </li>
         </ul>
@@ -427,9 +459,10 @@
   <section class="page-outro">
     <div class="container">
       <p class="page-outro__text">
-        See what's built in →
-        <a class="button is-light" href="/platforms">Supported platforms</a>
-        <a class="button is-primary" href="/get-started">Get started</a>
+        See what's built in or jump to deployment →
+        <a class="button is-light" href="/platforms/">Supported platforms</a>
+        <a class="button is-light" href="/get-started/#deployment">Deployment &amp; config</a>
+        <a class="button is-primary" href="/get-started/">Get started</a>
       </p>
     </div>
   </section>
@@ -444,13 +477,22 @@
         <a href="https://silverbucket.net" target="_blank" rel="noopener">Nick Jennings</a>.
       </p>
       <p>Released under the <a href="https://github.com/sockethub/sockethub/blob/master/LICENSE">GNU Lesser General Public License 3.0</a>.</p>
+      <p class="site-footer__links">
+        <a href="/get-started/">Get started</a>
+        <span aria-hidden="true">·</span>
+        <a href="/platforms/">Platforms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/faq/">FAQ</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about/">About</a>
+      </p>
     </div>
 
     <div class="site-footer__sponsor">
       <span class="site-footer__sponsor-label">Sponsored by</span>
       <a href="https://nlnet.nl" target="_blank" rel="noopener">
         <img class="theme-only-light" src="/res/img/nlnet-logo.svg"      alt="NLnet Foundation" width="160" height="48">
-        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt=""                 width="160" height="48" aria-hidden="true">
+        <img class="theme-only-dark"  src="/res/img/nlnet-logo.dark.svg" alt="NLnet Foundation" width="160" height="48">
       </a>
     </div>
 
@@ -547,6 +589,104 @@
     });
 
     paint(storedChoice());
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.querySelector(".site-header__toggle");
+    var nav = document.getElementById("primary-nav");
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      nav.classList.toggle("is-open", open);
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.documentElement.classList.add("nav-ready");
+  })();
+</script>
+<script>
+  (function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var live = document.createElement("span");
+    live.className = "visually-hidden";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+
+    function announce(msg) {
+      live.textContent = "";
+      setTimeout(function () { live.textContent = msg; }, 20);
+    }
+
+    function makeButton(getText, label) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", label);
+      var timer;
+      btn.addEventListener("click", function () {
+        var text = getText();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          announce("Copied to clipboard");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        }).catch(function () {
+          clearTimeout(timer);
+          btn.classList.remove("is-copied");
+          btn.textContent = "Failed";
+          announce("Copy to clipboard failed");
+          timer = setTimeout(function () {
+            btn.textContent = "Copy";
+          }, 1800);
+        });
+      });
+      return btn;
+    }
+
+    var install = document.querySelector(".hero-install");
+    var installCmd = install && install.querySelector(".hero-install__cmd");
+    if (install && installCmd) {
+      install.appendChild(makeButton(function () { return installCmd.textContent.trim(); }, "Copy install command"));
+    }
+
+    var btc = document.querySelector(".support-option--btc");
+    var btcAddr = btc && btc.querySelector(".support-option__target");
+    if (btc && btcAddr) {
+      btc.appendChild(makeButton(function () { return btcAddr.textContent.trim(); }, "Copy Bitcoin address"));
+    }
+
+    document.querySelectorAll("main pre").forEach(function (pre) {
+      var code = pre.querySelector("code");
+      var getText = function () { return (code ? code.textContent : pre.textContent).trim(); };
+      var pane = pre.closest(".protocol-switcher__pane");
+      if (pane) {
+        var header = pane.querySelector(".protocol-switcher__pane-label");
+        if (header) {
+          header.appendChild(makeButton(getText, "Copy JSON snippet"));
+          return;
+        }
+      }
+      var frame = document.createElement("div");
+      frame.className = "code-frame";
+      pre.parentNode.insertBefore(frame, pre);
+      frame.appendChild(pre);
+      frame.appendChild(makeButton(getText, "Copy code snippet"));
+    });
   })();
 </script>
 </body>

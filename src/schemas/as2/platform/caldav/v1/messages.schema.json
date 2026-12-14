@@ -161,8 +161,16 @@
                   "maximum": 99999
                 },
                 "until": {
-                  "type": "string",
-                  "format": "date-time"
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  ]
                 },
                 "weekStart": {
                   "enum": [
@@ -477,8 +485,16 @@
                   "maximum": 99999
                 },
                 "until": {
-                  "type": "string",
-                  "format": "date-time"
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  ]
                 },
                 "weekStart": {
                   "enum": [

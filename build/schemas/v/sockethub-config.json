@@ -1,5 +1,5 @@
 {
-	"$id": "https://sockethub.org/schemas/3.0.0-beta.7/sockethub-config.json",
+	"$id": "https://sockethub.org/schemas/3.0.0-beta.8/sockethub-config.json",
 	"description": "Sockethub Config Schema",
 	"type": "object",
 	"required": [
@@ -107,11 +107,13 @@
 			},
 			"description": "Platform packages to load",
 			"default": [
+				"@sockethub/platform-article",
 				"@sockethub/platform-carddav",
 				"@sockethub/platform-caldav",
 				"@sockethub/platform-dummy",
 				"@sockethub/platform-feeds",
 				"@sockethub/platform-email",
+				"@sockethub/platform-media",
 				"@sockethub/platform-irc",
 				"@sockethub/platform-metadata",
 				"@sockethub/platform-messenger",
@@ -125,6 +127,44 @@
 			"default": {},
 			"description": "Per-platform config keyed by package name, validated against each platform's config schema and forwarded to its child process",
 			"properties": {
+				"@sockethub/platform-article": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"allowPrivateAddresses": {
+							"type": "boolean"
+						},
+						"concurrency": {
+							"type": "integer",
+							"minimum": 1,
+							"default": 3,
+							"description": "Articles fetched and parsed at once across all clients"
+						},
+						"userAgent": {
+							"type": "string",
+							"minLength": 1,
+							"description": "User agent for page requests (defaults to SockethubBot)"
+						},
+						"maxBytes": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 10485760,
+							"default": 5242880,
+							"description": "Largest HTML page read, and largest markdown returned, in bytes (at most 10 MiB)"
+						},
+						"timeoutMs": {
+							"type": "integer",
+							"minimum": 1,
+							"default": 12000,
+							"description": "Time allowed for one job: live fetch, any archive fallback, and extraction. Keep it under httpActions.idleTimeoutMs"
+						},
+						"archiveFallback": {
+							"type": "boolean",
+							"default": true,
+							"description": "Honour a request's archive: true by reading a Wayback Machine snapshot when the live page fails. false never contacts archive.org"
+						}
+					}
+				},
 				"@sockethub/platform-carddav": {
 					"type": "object",
 					"additionalProperties": false,
@@ -247,6 +287,162 @@
 						"concurrency": {
 							"type": "integer",
 							"minimum": 1
+						},
+						"userAgent": {
+							"type": "string",
+							"minLength": 1,
+							"description": "User agent for outbound requests (defaults to SockethubBot)"
+						},
+						"compatUserAgent": {
+							"type": "string",
+							"minLength": 1,
+							"description": "User agent for sites that serve previews only to known embed crawlers"
+						}
+					}
+				},
+				"@sockethub/platform-media": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"allowPrivateAddresses": {
+							"type": "boolean"
+						},
+						"concurrency": {
+							"type": "integer",
+							"minimum": 1,
+							"default": 3,
+							"description": "Downloads run at once across all clients. Peak memory is about concurrency × maxBytes × 2.5"
+						},
+						"userAgent": {
+							"type": "string",
+							"minLength": 1,
+							"description": "User agent for image requests (defaults to SockethubBot)"
+						},
+						"maxBytes": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 26214400,
+							"default": 10485760,
+							"description": "Largest image returned, in bytes (at most 25 MiB)"
+						},
+						"timeoutMs": {
+							"type": "integer",
+							"minimum": 1,
+							"default": 12000,
+							"description": "Time allowed for one download, response and body together. Keep it under httpActions.idleTimeoutMs, or HTTP clients lose slow downloads"
+						},
+						"types": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"enum": [
+									"avif",
+									"gif",
+									"ico",
+									"jpeg",
+									"png",
+									"svg",
+									"webp"
+								]
+							},
+							"description": "Image types that may be returned, identified from the file's bytes (default: all)"
+						}
+					}
+				},
+				"@sockethub/platform-webpush": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"vapid": {
+							"type": "object",
+							"additionalProperties": false,
+							"required": [
+								"publicKey",
+								"privateKey",
+								"subject"
+							],
+							"description": "The key pair that signs every push request. A subscription only works with the key it was created against: changing the pair invalidates every existing subscription",
+							"properties": {
+								"publicKey": {
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_-]{87}$",
+									"description": "P-256 public key, base64url. Published in the service descriptor for apps to subscribe with"
+								},
+								"privateKey": {
+									"type": "string",
+									"pattern": "^[A-Za-z0-9_-]{43}$",
+									"description": "P-256 private key, base64url. Keep it secret and backed up"
+								},
+								"subject": {
+									"type": "string",
+									"pattern": "^(mailto:.+@.+|https://.+)$",
+									"description": "Contact URI for the operator, as mailto: or https:, sent to push services so they can reach whoever runs this server. Named after the token claim that carries it (sub, RFC 8292)"
+								}
+							}
+						},
+						"allowedHosts": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"description": "Push service hosts that may be sent to; *.example.com matches subdomains (default: Apple, Google, Mozilla and Microsoft)"
+						},
+						"timeoutMs": {
+							"type": "integer",
+							"minimum": 1,
+							"default": 15000,
+							"description": "Time allowed for a push service to answer one request"
+						},
+						"concurrency": {
+							"type": "integer",
+							"minimum": 1,
+							"description": "Requests sent at once (default 10)"
+						},
+						"allowPrivateAddresses": {
+							"type": "boolean"
+						},
+						"allowInsecureHttp": {
+							"type": "boolean"
+						},
+						"scheduledDelivery": {
+							"type": "object",
+							"additionalProperties": false,
+							"description": "Messages held for delivery at a later time. Read by the server, not passed to the platform. Needs Redis persistence so a Redis restart does not lose them",
+							"properties": {
+								"secret": {
+									"type": "string",
+									"pattern": "^(|.{32,})$",
+									"default": "",
+									"description": "Used only by the server, to encrypt stored schedules; apps never send it. At least 32 characters; must stay the same across restarts and on every server sharing the Redis. Empty turns scheduled delivery off"
+								},
+								"maxMessagesPerSubscription": {
+									"type": "integer",
+									"minimum": 1,
+									"maximum": 1000,
+									"default": 60,
+									"description": "Messages one subscription may have pending. Each can be up to 5.5 KB in Redis"
+								},
+								"maxSubscriptions": {
+									"type": "integer",
+									"minimum": 1,
+									"default": 10000,
+									"description": "Subscriptions that may have a schedule at once. Bounds Redis memory together with maxMessagesPerSubscription"
+								},
+								"maxDaysAhead": {
+									"type": "integer",
+									"minimum": 1,
+									"default": 60,
+									"description": "How far in the future a message may be due"
+								},
+								"maxSchedulesPerMinute": {
+									"type": "integer",
+									"minimum": 0,
+									"default": 30,
+									"description": "Schedule requests accepted per client address each minute. 0 disables the limit"
+								}
+							}
 						}
 					}
 				}
@@ -519,6 +715,12 @@
 					"type": "number",
 					"minimum": 0,
 					"default": 300000
+				},
+				"idempotencyMaxBytes": {
+					"type": "integer",
+					"minimum": 0,
+					"default": 1048576,
+					"description": "Largest response, in bytes, kept for replay. Larger results are not cached; 0 disables the cap."
 				},
 				"requestTimeoutMs": {
 					"type": "number",

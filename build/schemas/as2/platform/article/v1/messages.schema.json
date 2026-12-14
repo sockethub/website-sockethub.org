@@ -1,0 +1,36 @@
+{
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "fetch"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "website"
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "article"
+        },
+        "archive": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
